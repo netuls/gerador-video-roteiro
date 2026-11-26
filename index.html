@@ -154,11 +154,19 @@ if(!r.ok)throw new Error('narração falhou ('+r.status+'): '+(await r.text()).s
 async function prep(){const{sc}=parse($('ta').value);if(!sc.length)return nada();au=[];
 try{for(let i=0;i<sc.length;i++){st(`Gerando voz ${i+1}/${sc.length}...`);au.push(sc[i].fala?await tts(sc[i].fala):null)}st('Narração pronta ✔ (pode dar Prévia ou Gravar)')}
 catch(e){au=[];st('Erro: '+e.message+'')}}
+const nz=t=>(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim(),SW='para com uma que dos das como mais sobre pelo pela esse essa isso mas por'.split(' ');
+function tempos(els,fala,dur){const f=nz(fala),L=Math.max(f.length,1),T=els.map(()=>null);let cur=0;
+els.forEach((e,k)=>{if(e.matches('h1,h2.t')){T[k]=.3;return}if(e.matches('.s')){T[k]=.9;return}
+for(const x of [e.querySelector('strong,h3'),e]){const txt=x?nz(x.textContent):'';let best=-1;
+for(const w of txt.split(' ')){if((w.length<4&&!/\d/.test(w))||SW.includes(w))continue;const q=f.indexOf(w.slice(0,5),cur);if(q>=0&&(best<0||q<best))best=q}
+if(best>=0){T[k]=Math.max(.3,best/L*dur-.4);cur=best;break}}});
+let last=.9;for(let k=0;k<T.length;k++){if(T[k]!=null){last=T[k];continue}let n=k;while(n<T.length&&T[n]==null)n++;const nx=n<T.length?T[n]:dur*.8,c=n-k+1;for(let m=k;m<n;m++)T[m]=last+(nx-last)*(m-k+1)/c;k=n-1}
+return T}
 async function play(){stop=false;const{g,sc}=parse($('ta').value);if(!sc.length)return nada();$('hd').innerHTML=`<img src="${MASC}">${hl(g.nome)}<span>${hl(g.tag)}</span>`;
 for(let i=0;i<sc.length&&!stop;i++){const s=sc[i],a=au[i],d=(a&&a.duration?a.duration:Math.max(3,(s.fala||'').split(/\s+/).length*.4))+.7;
 $('sc').innerHTML=html(s,i);const p=$('pg');p.style.transition='none';p.style.width=i/sc.length*100+'%';p.offsetWidth;p.style.transition=`width ${d}s linear`;p.style.width=(i+1)/sc.length*100+'%';
 if(a){a.currentTime=0;a.play()}
-const els=[...$('sc').querySelectorAll('.a')];els.forEach((e,k)=>setTimeout(()=>{e.classList.add('on');if(e.dataset.h)e.style.height=e.dataset.h},300+k*(d*750/Math.max(els.length,1))));
+const els=[...$('sc').querySelectorAll('.a')],T=tempos(els,s.fala,a&&a.duration?a.duration:d-.7);els.forEach((e,k)=>setTimeout(()=>{e.classList.add('on');if(e.dataset.h)e.style.height=e.dataset.h},T[k]*1000));
 await sleep(d*1000)}
 if(!stop)st('Fim.')}
 async function gravar(){if(!au.length){st('Gere a narração primeiro (botão 1).');return}
