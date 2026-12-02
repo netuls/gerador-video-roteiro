@@ -17,6 +17,24 @@ button{background:#2a1846;border:1px solid #42296b;color:#fff;border-radius:10px
 button:hover{filter:brightness(1.15)}button.g{background:#a543fa;border-color:#b968ff}button.rd{background:#e0484d;border-color:#ff6b70}
 #st{color:#ffb600;min-height:18px;line-height:1.4}
 #ui>button,#ui>.r,#ui>#st{flex:none}
+/* ===== modo simples ===== */
+.abas{display:flex;gap:4px;background:#0f0719;border:1px solid #33204f;border-radius:10px;padding:3px;flex:none}
+.abas button{flex:1;padding:7px;border:0;background:transparent;font-size:13px}
+.abas button.on{background:#a543fa}
+#simples{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding-right:4px;min-height:0}
+#simples[hidden],#ta[hidden],#dicas[hidden]{display:none}
+.passo{background:#1f1033;border:1px solid #33204f;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.passo h3{font-size:13px;font-weight:900;color:#ffb600;display:flex;gap:6px;align-items:baseline}
+.passo h3 small{color:#a99cc0;font-weight:500;font-size:11.5px}
+.passo label{font-size:11.5px;color:#cdbfe0;font-weight:700}
+.passo input,.passo textarea{background:#0f0719;border:1px solid #33204f;color:#efe8f7;border-radius:8px;padding:7px 8px;font:13px/1.4 'Museo Sans Rounded',system-ui,sans-serif;width:100%;min-height:0;flex:none;resize:vertical}
+.passo textarea{min-height:64px}
+.passo input:focus,.passo textarea:focus{outline:2px solid #a543fa;outline-offset:0}
+.dica{font-size:11.5px;color:#a99cc0;line-height:1.4}
+.dica b{color:#ffb600;font-weight:700}
+.linha2{display:flex;gap:6px}.linha2>*{flex:1;min-width:0}
+#dicas{font-size:11.5px;color:#a99cc0;line-height:1.45;flex:none}
+#dicas code{color:#ffb600;font-family:Consolas,monospace}
 #wrap{flex:1;position:relative;background:#000;overflow:hidden}
 
 /* ===== palco 1920x1080 ===== */
@@ -185,7 +203,56 @@ h2.t{font-size:78px;font-weight:900;letter-spacing:-.015em;line-height:1.06;marg
 </style></head><body>
 <div id="ui">
 <h2><img id="lg" style="height:36px">Vídeo a partir do roteiro</h2>
+<div class="abas" role="tablist">
+  <button id="ab-s" class="on" onclick="aba('s')">Modo simples</button>
+  <button id="ab-t" onclick="aba('t')">Texto (avançado)</button>
+</div>
+<div id="simples">
+  <div class="r"><button class="g" onclick="exemplo()">Ver um exemplo pronto</button><button onclick="limpar()">Começar do zero</button></div>
+  <p class="dica">Preencha de cima para baixo. O vídeo sempre começa pela <b>dor</b> e só depois mostra a <b>solução</b>. Coloque uma palavra entre <b>{chaves}</b> para destacá-la.</p>
+  <div class="passo">
+    <h3>Sobre o vídeo</h3>
+    <div class="linha2">
+      <div><label for="f-nome">Nome</label><input id="f-nome" placeholder="Vigia de saúde do n8n"></div>
+      <div><label for="f-tag">Card</label><input id="f-tag" placeholder="GWT-4409"></div>
+    </div>
+  </div>
+  <div class="passo">
+    <h3>1. A dor <small>o problema, antes da solução</small></h3>
+    <label for="f-dor">A dor em poucas palavras (vira o título grande)</label>
+    <input id="f-dor" placeholder="ninguém avisa">
+    <label for="f-dor2">Explique a dor em uma ou duas frases</label>
+    <textarea id="f-dor2" placeholder="Quando uma automação quebra, ninguém avisa. A gente descobre pelo estrago."></textarea>
+  </div>
+  <div class="passo">
+    <h3>2. A solução</h3>
+    <label for="f-sol">Nome da solução</label>
+    <input id="f-sol" placeholder="Vigia de saúde do n8n">
+    <label for="f-sol2">O que ela faz, em uma frase</label>
+    <textarea id="f-sol2" placeholder="Olha o n8n a cada {10 minutos} e avisa no Slack."></textarea>
+  </div>
+  <div class="passo">
+    <h3>3. Como funciona <small>opcional, até 5 passos</small></h3>
+    <label for="f-passos">Um passo por linha. Se quiser, explique depois de um traço.</label>
+    <textarea id="f-passos" placeholder="Lê o estado - memória do vigia&#10;Consulta o n8n - erros e fila&#10;Avisa no Slack - só o que mudou"></textarea>
+  </div>
+  <div class="passo">
+    <h3>4. Um número que prova <small>opcional</small></h3>
+    <div class="linha2">
+      <div style="flex:.6"><label for="f-num">Número</label><input id="f-num" placeholder="55 minutos"></div>
+      <div><label for="f-num2">O que esse número quer dizer</label><input id="f-num2" placeholder="de n8n fora do ar que o vigia pegou"></div>
+    </div>
+  </div>
+  <div class="passo">
+    <h3>5. Fechamento</h3>
+    <label for="f-fim">A frase que fica na cabeça</label>
+    <input id="f-fim" placeholder="Só o que mudou vira alerta.">
+  </div>
+  <button class="g" onclick="montar()">Montar o vídeo</button>
+  <p class="dica">Depois de montar, você pode ajustar tudo na aba <b>Texto</b>.</p>
+</div>
 <textarea id="ta" spellcheck="false" placeholder="Escreva aqui as cenas do vídeo: nome:, tag: e cada cena começando com [tipo]."></textarea>
+<div id="dicas"><div class="r"><button onclick="modelo()">Colar modelo explicado</button></div>Cada cena começa com <code>[tipo]</code>. <code>fala:</code> é o que a voz diz. Linhas com <code>#</code> são ignoradas. Comece pela dor e depois mostre a solução.</div>
 <div class="r"><button onclick="prep()">1. Gerar narração</button><button onclick="play()">Prévia</button></div>
 <button class="rd" onclick="gravar()">2. ● Gravar vídeo</button>
 <div id="st"></div>
@@ -373,4 +440,83 @@ mr.ondataavailable=e=>ch.push(e.data);
 mr.onstop=()=>{const l=document.createElement('a');l.href=URL.createObjectURL(new Blob(ch,{type:mt}));l.download='video.'+(mt.includes('mp4')?'mp4':'webm');l.click();st('Vídeo baixado ✔')};
 await $('wrap').requestFullscreen();await sleep(1000);mr.start();await play();await sleep(1000);mr.stop();s.getTracks().forEach(t=>t.stop());document.exitFullscreen()}
 addEventListener('keydown',e=>{if(e.key=='Escape')stop=true});
-</script></body></html>
+</script>
+<script>
+// ===== modo simples: formulário que monta o roteiro (dor primeiro, solução depois) =====
+const CAMPOS=['nome','tag','dor','dor2','sol','sol2','passos','num','num2','fim'];
+const EXEMPLO={nome:'Vigia de saúde do n8n',tag:'GWT-4409',
+  dor:'ninguém avisa',dor2:'Quando uma automação quebra, ninguém avisa. A gente descobre pelo estrago, dias depois.',
+  sol:'Vigia de saúde do n8n',sol2:'Olha o n8n a cada {10 minutos} e avisa no Slack quando algo sai do normal.',
+  passos:'Lê o estado - memória do vigia\nConsulta o n8n - erros, fila e execuções\nAvalia a saúde - compara com o normal\nAvisa no Slack - só o que mudou',
+  num:'55 minutos',num2:'de n8n fora do ar que o vigia pegou na madrugada',
+  fim:'Só o que mudou vira alerta.'};
+const MODELO=`# MODELO: troque o texto depois dos dois pontos. Linhas com # são ignoradas.
+# Ordem da história: primeiro a DOR, depois a SOLUÇÃO.
+# Use {chaves} para destacar uma palavra. "fala:" é o que a voz vai dizer.
+nome: Nome do vídeo
+tag: GWT-0000
+
+# 1. A DOR: o problema que a pessoa sente hoje
+[destaque]
+titulo: a dor em poucas palavras
+sub: o que acontece por causa dela
+cor: vermelho
+fala: Conte a dor em uma ou duas frases.
+
+# 2. A SOLUÇÃO: o que foi feito
+[titulo]
+titulo: Nome da solução
+sub: o que ela faz em {uma frase}
+fala: Por isso criamos tal coisa. Ela faz isso.
+
+# 3. COMO FUNCIONA: um passo por linha, "passo | detalhe"
+[fluxo]
+titulo: como funciona
+- Primeiro passo | detalhe
+- Segundo passo | detalhe
+- Terceiro passo | detalhe
+fala: Funciona assim: primeiro isso, depois aquilo, e no fim aquilo outro.
+
+# 4. A PROVA: um número que mostra o resultado
+[numero]
+titulo: {42}%
+sub: o que esse número quer dizer
+cor: verde
+fala: Quarenta e dois por cento, e o que isso quer dizer.
+
+# 5. FECHAMENTO: a frase que fica
+[citacao]
+titulo: A frase que fica na cabeça
+fala: A frase que fica na cabeça.
+
+# Outros tipos de cena: [cards] [lista] [colunas] [barras] [linha]
+# Veja o exemplo pronto no Modo simples para se inspirar.`;
+const f=k=>$('f-'+k);
+const ponto=s=>{s=(s||'').trim();return s&&!/[.!?…]$/.test(s)?s+'.':s};
+const semChave=s=>(s||'').replace(/[{}]/g,'');
+const umaLinha=s=>(s||'').replace(/\s*\n+\s*/g,' ').trim();
+function aba(q){const s=q=='s';$('simples').hidden=!s;$('ta').hidden=s;$('dicas').hidden=s;$('ab-s').classList.toggle('on',s);$('ab-t').classList.toggle('on',!s)}
+function preenche(o){CAMPOS.forEach(k=>f(k).value=o[k]||'')}
+function exemplo(){preenche(EXEMPLO);montar()}
+function limpar(){preenche({});f('nome').focus()}
+function modelo(){$('ta').value=MODELO;atualiza()}
+function atualiza(){SEED=Math.floor(Math.random()*1e9);au=[];if(parse($('ta').value).sc.length)mostrar();else nada()}
+function montar(){
+  const v={};CAMPOS.forEach(k=>v[k]=umaLinha(k=='passos'?'':f(k).value));
+  const passos=f('passos').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,5).map(x=>{const p=x.split(/\s+[-–|]\s+/);return{a:p[0].trim(),b:(p.slice(1).join(' ')||'').trim()}});
+  if(!v.dor||!v.sol){st('Preencha pelo menos a dor (passo 1) e a solução (passo 2).');(v.dor?f('sol'):f('dor')).focus();return}
+  const L=[];
+  L.push('nome: '+(v.nome||v.sol));if(v.tag)L.push('tag: '+v.tag);
+  L.push('','# 1. A dor','[destaque]','titulo: '+v.dor);
+  const fr=v.dor2.split(/(?<=[.!?])\s+/).filter(Boolean),dorSub=fr.length>1?fr[fr.length-1]:(fr[0]||'');if(dorSub)L.push('sub: '+dorSub.replace(/[.]$/,''));
+  L.push('cor: vermelho','fala: '+ponto(semChave(v.dor2||v.dor)));
+  L.push('','# 2. A solução','[titulo]','titulo: '+v.sol);if(v.sol2)L.push('sub: '+v.sol2.replace(/[.]$/,''));
+  L.push('fala: '+ponto('A solução: '+semChave(v.sol))+(v.sol2?' '+ponto(semChave(v.sol2)):''));
+  if(passos.length){L.push('','# 3. Como funciona','[fluxo]','titulo: como funciona');passos.forEach(p=>L.push('- '+p.a+(p.b?' | '+p.b:'')));
+    const ps=passos.map(p=>{const x=semChave(p.a);return x.charAt(0).toLowerCase()+x.slice(1)});L.push('fala: Funciona assim: '+ponto(ps.length>1?ps.slice(0,-1).join(', ')+' e '+ps[ps.length-1]:ps[0]))}
+  if(v.num){const n=/\{/.test(v.num)?v.num:v.num.replace(/(\d[\d.,]*)/,'{$1}');L.push('','# 4. A prova','[numero]','titulo: '+n);if(v.num2)L.push('sub: '+v.num2);L.push('cor: verde','fala: '+ponto(semChave(v.num)+(v.num2?' '+semChave(v.num2):'')))}
+  if(v.fim){L.push('','# 5. Fechamento','[citacao]','titulo: '+v.fim.replace(/[.]$/,''),'fala: '+ponto(semChave(v.fim)))}
+  $('ta').value=L.join('\n')+'\n';atualiza();st('Vídeo montado ✔ Agora: 1. Gerar narração → Prévia → 2. Gravar. Para ajustar, use a aba Texto.')}
+aba('s');
+</script>
+</body></html>
