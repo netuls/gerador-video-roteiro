@@ -16,6 +16,7 @@ textarea{background:#0f0719;border:1px solid #33204f;color:#efe8f7;border-radius
 button{background:#2a1846;border:1px solid #42296b;color:#fff;border-radius:10px;padding:10px;font:inherit;font-weight:700;cursor:pointer;flex:1}
 button:hover{filter:brightness(1.15)}button.g{background:#a543fa;border-color:#b968ff}button.rd{background:#e0484d;border-color:#ff6b70}
 #st{color:#ffb600;min-height:18px;line-height:1.4}
+#ui>button,#ui>.r,#ui>#st{flex:none}
 #wrap{flex:1;position:relative;background:#000;overflow:hidden}
 
 /* ===== palco 1920x1080 ===== */
@@ -184,8 +185,7 @@ h2.t{font-size:78px;font-weight:900;letter-spacing:-.015em;line-height:1.06;marg
 </style></head><body>
 <div id="ui">
 <h2><img id="lg" style="height:36px">Vídeo a partir do roteiro</h2>
-<textarea id="ta" spellcheck="false" placeholder="Escreva aqui o seu roteiro em texto normal, do jeito que você falaria, e clique em ✨ Montar cenas."></textarea>
-<button class="g" onclick="montar()">✨ Montar cenas do meu texto</button>
+<textarea id="ta" spellcheck="false" placeholder="Escreva aqui as cenas do vídeo: nome:, tag: e cada cena começando com [tipo]."></textarea>
 <div class="r"><button onclick="prep()">1. Gerar narração</button><button onclick="play()">Prévia</button></div>
 <button class="rd" onclick="gravar()">2. ● Gravar vídeo</button>
 <div id="st"></div>
@@ -335,11 +335,8 @@ $('sc').querySelectorAll('.a').forEach(e=>{e.classList.add('on');if(e.dataset.h)
 function contar(e){const sp=e.querySelector('span'),alvo=+e.dataset.n;if(!sp||!isFinite(alvo))return;const dec=(e.dataset.n.split('.')[1]||'').length,t0=performance.now();
 const f=now=>{const k=Math.min(1,(now-t0)/1400);sp.textContent=(alvo*(1-Math.pow(1-k,3))).toLocaleString('pt-BR',{minimumFractionDigits:dec,maximumFractionDigits:dec});if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 
-async function montar(){const t=$('ta').value.trim();if(!t)return st('Escreva o roteiro primeiro.');st('Montando as cenas...');
-try{const r=await fetch('/api/cenas',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({texto:t})});
-if(!r.ok)throw new Error('cenas falhou ('+r.status+'): '+(await r.text()).slice(0,140));const j=await r.json();$('ta').value=j.texto.replace(/^visual:.*\n?/m,'');au=[];SEED=Math.floor(Math.random()*1e9);mostrar();
-st('Cenas montadas ✔ ('+(j.abordagem||'')+'). Visual novo sorteado. Agora: 1. Gerar narração.')}catch(e){st('Erro: '+e.message)}}
-const nada=()=>st('Ainda não tem cenas: escreva o roteiro e clique em ✨ Montar cenas.');
+const nada=()=>st('Ainda não tem cenas: escreva o roteiro no quadro, com cada cena começando com [tipo].');
+let espera;$('ta').addEventListener('input',()=>{clearTimeout(espera);espera=setTimeout(()=>{SEED=Math.floor(Math.random()*1e9);au=[];if(parse($('ta').value).sc.length)mostrar()},700)});
 const cache={};let au=[],stop=false;
 function fit(){const w=$('wrap'),s=Math.min(w.clientWidth/1920,w.clientHeight/1080);$('stage').style.transform=`translate(-50%,-50%) scale(${s})`}
 addEventListener('resize',fit);document.addEventListener('fullscreenchange',fit);fit();
