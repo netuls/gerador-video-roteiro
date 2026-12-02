@@ -217,7 +217,7 @@ h2.t{font-size:78px;font-weight:900;letter-spacing:-.015em;line-height:1.06;marg
     <button class="g" id="b-ia" onclick="preencherIA()">Preencher os campos com IA</button>
   </div>
   <div class="r"><button onclick="exemplo()">Ver um exemplo pronto</button><button onclick="limpar()">Começar do zero</button></div>
-  <p class="dica">Confira os campos abaixo (ou preencha à mão), de cima para baixo. O vídeo sempre começa pela <b>dor</b> e só depois mostra a <b>solução</b>. Coloque uma palavra entre <b>{chaves}</b> para destacá-la.</p>
+  <p class="dica">Confira os campos abaixo (ou preencha à mão), de cima para baixo. Todo vídeo segue a ordem <b>dor → solução → fluxo</b>: o problema, o que foi criado e como funciona. Coloque uma palavra entre <b>{chaves}</b> para destacá-la.</p>
   <div class="passo">
     <h3>Sobre o vídeo</h3>
     <div class="linha2">
@@ -240,8 +240,8 @@ h2.t{font-size:78px;font-weight:900;letter-spacing:-.015em;line-height:1.06;marg
     <textarea id="f-sol2" placeholder="Olha o n8n a cada {10 minutos} e avisa no Slack."></textarea>
   </div>
   <div class="passo">
-    <h3>3. Como funciona <small>opcional, até 5 passos</small></h3>
-    <label for="f-passos">Um passo por linha. Se quiser, explique depois de um traço.</label>
+    <h3>3. O fluxo: como funciona <small>obrigatório, de 3 a 5 etapas</small></h3>
+    <label for="f-passos">Uma etapa por linha, na ordem em que acontece. Explique cada uma depois de um traço.</label>
     <textarea id="f-passos" placeholder="Lê o estado - memória do vigia&#10;Consulta o n8n - erros e fila&#10;Avisa no Slack - só o que mudou"></textarea>
   </div>
   <div class="passo">
@@ -260,7 +260,7 @@ h2.t{font-size:78px;font-weight:900;letter-spacing:-.015em;line-height:1.06;marg
   <p class="dica">Depois de montar, você pode ajustar tudo na aba <b>Texto</b>.</p>
 </div>
 <textarea id="ta" spellcheck="false" placeholder="Escreva aqui as cenas do vídeo: nome:, tag: e cada cena começando com [tipo]."></textarea>
-<div id="dicas"><div class="r"><button onclick="modelo()">Colar modelo explicado</button></div>Cada cena começa com <code>[tipo]</code>. <code>fala:</code> é o que a voz diz. Linhas com <code>#</code> são ignoradas. Comece pela dor e depois mostre a solução.</div>
+<div id="dicas"><div class="r"><button onclick="modelo()">Colar modelo explicado</button></div>Cada cena começa com <code>[tipo]</code>. <code>fala:</code> é o que a voz diz. Linhas com <code>#</code> são ignoradas. Ordem obrigatória: dor, solução e fluxo (como funciona).</div>
 <div class="r"><button onclick="prep()">1. Gerar narração</button><button onclick="play()">Prévia</button><button id="b-pausa" onclick="pausar()" disabled title="Pausar ou continuar a prévia (barra de espaço)">⏸ Pausar</button></div>
 <button class="rd" onclick="gravar()">2. ● Gravar vídeo</button>
 <div id="st"></div>
@@ -476,7 +476,7 @@ const EXEMPLO={nome:'Vigia de saúde do n8n',tag:'GWT-4409',
   num:'55 minutos',num2:'de n8n fora do ar que o vigia pegou na madrugada',
   fim:'Só o que mudou vira alerta.'};
 const MODELO=`# MODELO: troque o texto depois dos dois pontos. Linhas com # são ignoradas.
-# Ordem da história: primeiro a DOR, depois a SOLUÇÃO.
+# Ordem obrigatória: 1. DOR, 2. SOLUÇÃO, 3. FLUXO (como funciona). As outras cenas são opcionais.
 # Use {chaves} para destacar uma palavra. "fala:" é o que a voz vai dizer.
 nome: Nome do vídeo
 tag: GWT-0000
@@ -494,7 +494,7 @@ titulo: Nome da solução
 sub: o que ela faz em {uma frase}
 fala: Por isso criamos tal coisa. Ela faz isso.
 
-# 3. COMO FUNCIONA: um passo por linha, "passo | detalhe"
+# 3. FLUXO (obrigatório): como funciona, de 3 a 5 etapas na ordem, "etapa | detalhe"
 [fluxo]
 titulo: como funciona
 - Primeiro passo | detalhe
@@ -529,7 +529,7 @@ async function preencherIA(){const texto=f('texto').value.trim(),b=$('b-ia');
   b.disabled=true;b.textContent='Preenchendo...';st('A IA está lendo sua explicação...');
   try{const r=await fetch('/api/preencher',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({texto})});
     const j=await r.json().catch(()=>({erro:'resposta inválida ('+r.status+')'}));if(!r.ok||j.erro)throw new Error(j.erro||('erro '+r.status));
-    preenche(j);montar();st('Campos preenchidos pela IA ✔ Confira cada um, ajuste o que precisar e clique em Montar o vídeo de novo.')}
+    preenche(j);if(montar())st('Campos preenchidos pela IA ✔ Confira cada um, ajuste o que precisar e clique em Montar o vídeo de novo.')}
   catch(e){st('Não deu para preencher: '+e.message)}
   finally{b.disabled=false;b.textContent='Preencher os campos com IA'}}
 function modelo(){$('ta').value=MODELO;atualiza()}
@@ -537,7 +537,9 @@ function atualiza(){SEED=Math.floor(Math.random()*1e9);au=[];if(parse($('ta').va
 function montar(){
   const v={};CAMPOS.forEach(k=>v[k]=umaLinha(k=='passos'?'':f(k).value));
   const passos=f('passos').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,5).map(x=>{const p=x.split(/\s+[-–|]\s+/);return{a:p[0].trim(),b:(p.slice(1).join(' ')||'').trim()}});
-  if(!v.dor||!v.sol){st('Preencha pelo menos a dor (passo 1) e a solução (passo 2).');(v.dor?f('sol'):f('dor')).focus();return}
+  if(!v.dor){st('Falta a dor (passo 1): todo vídeo começa pelo problema.');f('dor').focus();return}
+  if(!v.sol){st('Falta a solução (passo 2).');f('sol').focus();return}
+  if(passos.length<3){st('Falta o fluxo (passo 3): escreva de 3 a 5 etapas de como funciona, uma por linha.');f('passos').focus();return}
   const L=[];
   L.push('nome: '+(v.nome||v.sol));if(v.tag)L.push('tag: '+v.tag);
   L.push('','# 1. A dor','[destaque]','titulo: '+v.dor);
@@ -545,11 +547,11 @@ function montar(){
   L.push('cor: vermelho','fala: '+ponto(semChave(v.dor2||v.dor)));
   L.push('','# 2. A solução','[titulo]','titulo: '+v.sol);if(v.sol2)L.push('sub: '+v.sol2.replace(/[.]$/,''));
   L.push('fala: '+ponto('A solução: '+semChave(v.sol))+(v.sol2?' '+ponto(semChave(v.sol2)):''));
-  if(passos.length){L.push('','# 3. Como funciona','[fluxo]','titulo: como funciona');passos.forEach(p=>L.push('- '+p.a+(p.b?' | '+p.b:'')));
+  {L.push('','# 3. O fluxo','[fluxo]','titulo: como {funciona}');passos.forEach(p=>L.push('- '+p.a+(p.b?' | '+p.b:'')));
     const ps=passos.map(p=>{const x=semChave(p.a);return x.charAt(0).toLowerCase()+x.slice(1)});L.push('fala: Funciona assim: '+ponto(ps.length>1?ps.slice(0,-1).join(', ')+' e '+ps[ps.length-1]:ps[0]))}
   if(v.num){const n=/\{/.test(v.num)?v.num:v.num.replace(/(\d[\d.,]*)/,'{$1}');L.push('','# 4. A prova','[numero]','titulo: '+n);if(v.num2)L.push('sub: '+v.num2);L.push('cor: verde','fala: '+ponto(semChave(v.num)+(v.num2?' '+semChave(v.num2):'')))}
   if(v.fim){L.push('','# 5. Fechamento','[citacao]','titulo: '+v.fim.replace(/[.]$/,''),'fala: '+ponto(semChave(v.fim)))}
-  $('ta').value=L.join('\n')+'\n';atualiza();st('Vídeo montado ✔ Agora: 1. Gerar narração → Prévia → 2. Gravar. Para ajustar, use a aba Texto.')}
+  $('ta').value=L.join('\n')+'\n';atualiza();st('Vídeo montado ✔ Agora: 1. Gerar narração → Prévia → 2. Gravar. Para ajustar, use a aba Texto.');return true}
 aba('s');
 </script>
 </body></html>

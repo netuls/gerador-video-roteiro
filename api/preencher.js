@@ -8,11 +8,11 @@ A pessoa explica o que fez. Você devolve SÓ um JSON com estes campos, todos em
 - dor2: a dor explicada em 1 ou 2 frases curtas, do ponto de vista de quem sofre o problema
 - sol: nome da solução (curto)
 - sol2: o que a solução faz, em 1 frase; coloque entre {chaves} UMA palavra ou número que mereça destaque
-- passos: de 0 a 5 passos de como funciona, um por linha, no formato "Passo curto - detalhe curto"
+- passos: OBRIGATÓRIO, de 3 a 5 etapas do fluxo (como a solução funciona, na ordem em que acontece), uma por linha, no formato "Etapa curta - detalhe curto". Tire as etapas do que a pessoa contou; não descreva como o projeto foi testado ou feito, e sim como a solução funciona no dia a dia
 - num: um número que prove o resultado, só se a pessoa der um número (ex.: "55 minutos"), senão ""
 - num2: o que esse número quer dizer, senão ""
 - fim: uma frase final curta que fica na cabeça
-Regras: a história começa pela DOR e só depois vem a SOLUÇÃO. Não invente fatos, números nem nomes que a pessoa não disse.
+Regras: a ordem é sempre DOR, depois SOLUÇÃO, depois FLUXO (como funciona); o fluxo nunca fica vazio. Não invente fatos, números nem nomes que a pessoa não disse.
 Frases curtas, linguagem simples, sem jargão desnecessário, sem travessão. Escreva números por extenso só em "dor2", "sol2" e "fim" se ficar mais natural de ler em voz alta.`;
 const CAMPOS = ['nome', 'tag', 'dor', 'dor2', 'sol', 'sol2', 'passos', 'num', 'num2', 'fim'];
 
