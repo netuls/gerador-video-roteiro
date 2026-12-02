@@ -217,7 +217,7 @@ h2.t{font-size:78px;font-weight:900;letter-spacing:-.015em;line-height:1.06;marg
     <button class="g" id="b-ia" onclick="preencherIA()">Preencher os campos com IA</button>
   </div>
   <div class="r"><button onclick="exemplo()">Ver um exemplo pronto</button><button onclick="limpar()">Começar do zero</button></div>
-  <p class="dica">Confira os campos abaixo (ou preencha à mão), de cima para baixo. Todo vídeo segue a ordem <b>dor → solução → fluxo</b>: o problema, o que foi criado e como funciona. Coloque uma palavra entre <b>{chaves}</b> para destacá-la.</p>
+  <button onclick="copiarExemplo(this)">Copiar exemplo completo</button>
   <div class="passo">
     <h3>Sobre o vídeo</h3>
     <div class="linha2">
@@ -260,7 +260,7 @@ h2.t{font-size:78px;font-weight:900;letter-spacing:-.015em;line-height:1.06;marg
   <p class="dica">Depois de montar, você pode ajustar tudo na aba <b>Texto</b>.</p>
 </div>
 <textarea id="ta" spellcheck="false" placeholder="Escreva aqui as cenas do vídeo: nome:, tag: e cada cena começando com [tipo]."></textarea>
-<div id="dicas"><div class="r"><button onclick="modelo()">Colar modelo explicado</button></div>Cada cena começa com <code>[tipo]</code>. <code>fala:</code> é o que a voz diz. Linhas com <code>#</code> são ignoradas. Ordem obrigatória: dor, solução e fluxo (como funciona).</div>
+<div id="dicas"><div class="r"><button onclick="modelo()">Colar modelo explicado</button><button onclick="copiarExemplo(this)">Copiar exemplo completo</button></div></div>
 <div class="r"><button onclick="prep()">1. Gerar narração</button><button onclick="play()">Prévia</button><button id="b-pausa" onclick="pausar()" disabled title="Pausar ou continuar a prévia (barra de espaço)">⏸ Pausar</button></div>
 <button class="rd" onclick="gravar()">2. ● Gravar vídeo</button>
 <div id="st"></div>
@@ -516,6 +516,62 @@ fala: A frase que fica na cabeça.
 
 # Outros tipos de cena: [cards] [lista] [colunas] [barras] [linha]
 # Veja o exemplo pronto no Modo simples para se inspirar.`;
+const EXEMPLO_COMPLETO=`nome: Reels no TikTok e no Facebook
+tag: GWT-4425
+
+# 1. A dor
+[destaque]
+titulo: um vídeo, três lugares
+sub: e alguém subindo à mão em cada um
+cor: vermelho
+fala: Todo Reels que a gente publicava no Instagram precisava ser subido de novo, à mão, no TikTok e no Facebook. Era trabalho repetido, toda vez.
+
+# 2. A solução
+[titulo]
+titulo: Reels no {TikTok} e no {Facebook}
+sub: publicou no Instagram, vai sozinho para os dois
+fala: Agora não precisa mais. Publicou o Reels no Instagram, ele vai sozinho para o TikTok e para o Facebook.
+
+# 3. O fluxo
+[colunas]
+- FACEBOOK | o próprio Instagram compartilha na Página | azul
+- TIKTOK | um robô no servidor leva o vídeo | verde
+fala: São dois caminhos. No Facebook, o próprio Instagram compartilha o Reels na Página da Cardápio Web. No TikTok, quem leva é um robô que roda no servidor dos vigias.
+
+[fluxo]
+titulo: como {funciona} no TikTok
+- A cada 15 min | olha o Instagram
+- Reels novo? | compara com a lista dos já enviados
+- Baixa o vídeo | direto do Instagram
+- Envia pro TikTok | conta da Cardápio Web
+- Avisa no Slack | canal video-tiktok
+fala: A cada quinze minutos, o robô olha o Instagram e compara com a lista do que já foi enviado. Se tem Reels novo, ele baixa o vídeo, envia para o TikTok da Cardápio Web e avisa no Slack.
+
+[lista]
+titulo: sem {retrabalho}
+cor: verde
+- Nunca manda o mesmo vídeo duas vezes | guarda a lista do que já foi
+- Se der erro, avisa | uma vez por Reels, no Slack
+- Roda no servidor | não depende de computador ligado
+fala: Ele nunca manda o mesmo vídeo duas vezes, avisa no Slack se der erro e roda no servidor, sem depender de computador ligado.
+
+# 4. A prova
+[numero]
+titulo: {15} minutos
+sub: entre o Reels sair no Instagram e chegar no TikTok
+cor: verde
+fala: No teste real, o Reels de primeiro de dezembro saiu às duas e quinze e chegou no TikTok às duas e meia. Quinze minutos, sem ninguém mexer.
+
+# 5. Fechamento
+[citacao]
+titulo: Publica uma vez, aparece em três lugares
+fala: Publica uma vez, aparece em três lugares: Instagram, TikTok e Facebook.
+`;
+async function copiarExemplo(b){const txt=EXEMPLO_COMPLETO,vel=b.textContent;let ok=false;
+  try{await navigator.clipboard.writeText(txt);ok=true}catch(e){}
+  if(!ok){const x=document.createElement('textarea');x.value=txt;x.style.position='fixed';x.style.opacity='0';document.body.appendChild(x);x.select();try{ok=document.execCommand('copy')}catch(e){}x.remove()}
+  b.textContent=ok?'Copiado ✔':'Não deu para copiar';st(ok?'Exemplo completo copiado. Cole onde quiser ou na aba Texto para ver como fica.':'O navegador bloqueou a cópia. Use "Colar modelo explicado" na aba Texto.');
+  setTimeout(()=>b.textContent=vel,1800)}
 const f=k=>$('f-'+k);
 const ponto=s=>{s=(s||'').trim();return s&&!/[.!?…]$/.test(s)?s+'.':s};
 const semChave=s=>(s||'').replace(/[{}]/g,'');
