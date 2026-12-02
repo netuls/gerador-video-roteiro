@@ -14,7 +14,7 @@ body{background:#0d0618;color:#efe8f7;font:14px 'Museo Sans Rounded',system-ui,s
 textarea{background:#0f0719;border:1px solid #33204f;color:#efe8f7;border-radius:10px;padding:10px;width:100%;flex:1;font:12.5px/1.45 Consolas,monospace;resize:none;min-height:200px}
 .r{display:flex;gap:6px}
 button{background:#2a1846;border:1px solid #42296b;color:#fff;border-radius:10px;padding:10px;font:inherit;font-weight:700;cursor:pointer;flex:1}
-button:hover{filter:brightness(1.15)}button.g{background:#a543fa;border-color:#b968ff}button.rd{background:#e0484d;border-color:#ff6b70}
+button:hover{filter:brightness(1.15)}button:disabled{opacity:.45;cursor:default;filter:none}button.g{background:#a543fa;border-color:#b968ff}button.rd{background:#e0484d;border-color:#ff6b70}
 #st{color:#ffb600;min-height:18px;line-height:1.4}
 #ui>button,#ui>.r,#ui>#st{flex:none}
 /* ===== modo simples ===== */
@@ -261,7 +261,7 @@ h2.t{font-size:78px;font-weight:900;letter-spacing:-.015em;line-height:1.06;marg
 </div>
 <textarea id="ta" spellcheck="false" placeholder="Escreva aqui as cenas do vídeo: nome:, tag: e cada cena começando com [tipo]."></textarea>
 <div id="dicas"><div class="r"><button onclick="modelo()">Colar modelo explicado</button></div>Cada cena começa com <code>[tipo]</code>. <code>fala:</code> é o que a voz diz. Linhas com <code>#</code> são ignoradas. Comece pela dor e depois mostre a solução.</div>
-<div class="r"><button onclick="prep()">1. Gerar narração</button><button onclick="play()">Prévia</button></div>
+<div class="r"><button onclick="prep()">1. Gerar narração</button><button onclick="play()">Prévia</button><button id="b-pausa" onclick="pausar()" disabled title="Pausar ou continuar a prévia (barra de espaço)">⏸ Pausar</button></div>
 <button class="rd" onclick="gravar()">2. ● Gravar vídeo</button>
 <div id="st"></div>
 </div>
@@ -430,17 +430,17 @@ for(const w of txt.split(' ')){if((w.length<4&&!/\d/.test(w))||SW.includes(w))co
 if(best>=0){T[k]=Math.max(.3,best/L*dur-.4);cur=best;break}}});
 let last=.9;for(let k=0;k<T.length;k++){if(T[k]!=null){last=T[k];continue}let n=k;while(n<T.length&&T[n]==null)n++;const nx=n<T.length?T[n]:dur*.8,c=n-k+1;for(let m=k;m<n;m++)T[m]=last+(nx-last)*(m-k+1)/c;k=n-1}
 return T}
-async function play(){stop=false;const{g,sc}=parse($('ta').value);if(!sc.length)return nada();await document.fonts.ready;const E=plano(semente(),sc),N=sc.length,wp=$('wp'),TT=E.tr=='cortina'?450:380;
+async function play(){stop=false;const{g,sc}=parse($('ta').value);if(!sc.length)return nada();iniciaPausa();try{await document.fonts.ready;const E=plano(semente(),sc),N=sc.length,wp=$('wp'),TT=E.tr=='cortina'?450:380;
 st(desc(E));cabeca(g,0,N);
 for(let i=0;i<N&&!stop;i++){const s=sc[i],a=au[i],d=(a&&a.duration?a.duration:Math.max(3,(s.fala||'').split(/\s+/).length*.4))+.7;
-if(i>0){if(E.tr=='cortina'){wp.className='';wp.offsetWidth;wp.className='in'}else $('sc').classList.add('sai');await sleep(TT)}
+if(i>0){if(E.tr=='cortina'){wp.className='';wp.offsetWidth;wp.className='in'}else $('sc').classList.add('sai');await aguarda(TT)}
 aplica(E,i);conta(i,N);$('sc').innerHTML=html(s,i,E.v[i]);encaixa();$('sc').classList.remove('sai');if(i>0&&E.tr=='cortina')wp.className='out';
-const b=$('pg').children[i].firstChild;b.offsetWidth;b.style.transition=`width ${d}s linear`;b.style.width='100%';
-if(a){a.currentTime=0;a.play()}
+const b=$('pg').children[i].firstChild;b.offsetWidth;b.style.transition=`width ${d}s linear`;b.style.width='100%';barra={b,d,ini:agora()};
+if(a){a.currentTime=0;a.play();audioAtual=a}else audioAtual=null
 const els=[...$('sc').querySelectorAll('.a')],T=tempos(els,s.fala,a&&a.duration?a.duration:d-.7);
-els.forEach((e,k)=>setTimeout(()=>{e.classList.add('on');if(e.dataset.h)e.style.height=e.dataset.h;if(e.dataset.w)e.style.width=e.dataset.w;if(e.dataset.n)contar(e)},T[k]*1000));
-await sleep(d*1000-(i<N-1?TT:0))}
-if(!stop)st('Fim. '+desc(E))}
+els.forEach((e,k)=>agenda(()=>{e.classList.add('on');if(e.dataset.h)e.style.height=e.dataset.h;if(e.dataset.w)e.style.width=e.dataset.w;if(e.dataset.n)contar(e)},T[k]*1000));
+await aguarda(d*1000-(i<N-1?TT:0))}
+if(!stop)st('Fim. '+desc(E))}finally{fimPausa()}}
 async function gravar(){if(!au.length){st('Gere a narração primeiro (botão 1).');return}
 const s=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:30},audio:true,preferCurrentTab:true});
 const mt=['video/mp4;codecs=avc1,mp4a.40.2','video/webm;codecs=vp9,opus','video/webm'].find(t=>MediaRecorder.isTypeSupported(t)),ch=[],mr=new MediaRecorder(s,{mimeType:mt,videoBitsPerSecond:12e6});
@@ -448,6 +448,23 @@ mr.ondataavailable=e=>ch.push(e.data);
 mr.onstop=()=>{const l=document.createElement('a');l.href=URL.createObjectURL(new Blob(ch,{type:mt}));l.download='video.'+(mt.includes('mp4')?'mp4':'webm');l.click();st('Vídeo baixado ✔')};
 await $('wrap').requestFullscreen();await sleep(1000);mr.start();await play();await sleep(1000);mr.stop();s.getTracks().forEach(t=>t.stop());document.exitFullscreen()}
 addEventListener('keydown',e=>{if(e.key=='Escape')stop=true});
+// ---- pausa da prévia: relógio que para enquanto está pausado ----
+let pausado=false,tPausa=0,somaPausa=0,fila=[],audioAtual=null,barra=null,tocando=false;
+const agora=()=>performance.now()-somaPausa-(pausado?performance.now()-tPausa:0);
+async function aguarda(ms){const fim=agora()+ms;while(!stop&&agora()<fim)await sleep(30)}
+function agenda(fn,ms){fila.push({t:agora()+ms,fn})}
+(function giro(){if(!pausado&&fila.length){const t=agora(),prontos=fila.filter(x=>x.t<=t);fila=fila.filter(x=>x.t>t);prontos.forEach(x=>x.fn())}requestAnimationFrame(giro)})();
+function iniciaPausa(){pausado=false;somaPausa=0;fila=[];barra=null;audioAtual=null;tocando=true;const b=$('b-pausa');b.disabled=false;b.textContent='⏸ Pausar'}
+function fimPausa(){tocando=false;pausado=false;fila=[];if(audioAtual)audioAtual.pause();const b=$('b-pausa');b.disabled=true;b.textContent='⏸ Pausar'}
+function pausar(){if(!tocando)return;const btn=$('b-pausa');
+  if(!pausado){pausado=true;tPausa=performance.now();if(audioAtual)audioAtual.pause();
+    if(barra){const w=getComputedStyle(barra.b).width;barra.b.style.transition='none';barra.b.style.width=w}
+    btn.textContent='▶ Continuar';st('Pausado. Clique em Continuar (ou aperte espaço).')}
+  else{somaPausa+=performance.now()-tPausa;pausado=false;if(audioAtual&&!audioAtual.ended)audioAtual.play();
+    if(barra){const resta=Math.max(0,barra.d-(agora()-barra.ini)/1000);barra.b.offsetWidth;barra.b.style.transition=`width ${resta}s linear`;barra.b.style.width='100%'}
+    btn.textContent='⏸ Pausar';st('Continuando...')}}
+addEventListener('keydown',e=>{if(e.code=='Space'&&tocando&&!/INPUT|TEXTAREA|BUTTON/.test(document.activeElement.tagName)){e.preventDefault();pausar()}});
+
 </script>
 <script>
 // ===== modo simples: formulário que monta o roteiro (dor primeiro, solução depois) =====
