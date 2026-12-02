@@ -33,6 +33,8 @@ button:hover{filter:brightness(1.15)}button.g{background:#a543fa;border-color:#b
 .dica{font-size:11.5px;color:#a99cc0;line-height:1.4}
 .dica b{color:#ffb600;font-weight:700}
 .linha2{display:flex;gap:6px}.linha2>*{flex:1;min-width:0}
+.passo.ia{border-color:#a543fa;background:#24103d}.passo.ia textarea{min-height:110px}
+#b-ia:disabled{opacity:.6;cursor:wait}
 #dicas{font-size:11.5px;color:#a99cc0;line-height:1.45;flex:none}
 #dicas code{color:#ffb600;font-family:Consolas,monospace}
 #wrap{flex:1;position:relative;background:#000;overflow:hidden}
@@ -208,8 +210,14 @@ h2.t{font-size:78px;font-weight:900;letter-spacing:-.015em;line-height:1.06;marg
   <button id="ab-t" onclick="aba('t')">Texto (avançado)</button>
 </div>
 <div id="simples">
-  <div class="r"><button class="g" onclick="exemplo()">Ver um exemplo pronto</button><button onclick="limpar()">Começar do zero</button></div>
-  <p class="dica">Preencha de cima para baixo. O vídeo sempre começa pela <b>dor</b> e só depois mostra a <b>solução</b>. Coloque uma palavra entre <b>{chaves}</b> para destacá-la.</p>
+  <div class="passo ia">
+    <h3>Explique com suas palavras <small>a IA preenche os campos</small></h3>
+    <label for="f-texto">Conte o que você fez: qual era o problema, o que você criou, como funciona e o que melhorou.</label>
+    <textarea id="f-texto" placeholder="Ex.: Quando uma automação do n8n quebrava ninguém ficava sabendo, a gente só descobria dias depois. Criei um vigia que olha o n8n a cada 10 minutos, compara com o normal e avisa no Slack. Na madrugada do dia 24 ele pegou 55 minutos de n8n fora do ar. Card GWT-4409."></textarea>
+    <button class="g" id="b-ia" onclick="preencherIA()">Preencher os campos com IA</button>
+  </div>
+  <div class="r"><button onclick="exemplo()">Ver um exemplo pronto</button><button onclick="limpar()">Começar do zero</button></div>
+  <p class="dica">Confira os campos abaixo (ou preencha à mão), de cima para baixo. O vídeo sempre começa pela <b>dor</b> e só depois mostra a <b>solução</b>. Coloque uma palavra entre <b>{chaves}</b> para destacá-la.</p>
   <div class="passo">
     <h3>Sobre o vídeo</h3>
     <div class="linha2">
@@ -498,7 +506,15 @@ const umaLinha=s=>(s||'').replace(/\s*\n+\s*/g,' ').trim();
 function aba(q){const s=q=='s';$('simples').hidden=!s;$('ta').hidden=s;$('dicas').hidden=s;$('ab-s').classList.toggle('on',s);$('ab-t').classList.toggle('on',!s)}
 function preenche(o){CAMPOS.forEach(k=>f(k).value=o[k]||'')}
 function exemplo(){preenche(EXEMPLO);montar()}
-function limpar(){preenche({});f('nome').focus()}
+function limpar(){preenche({});f('texto').value='';f('texto').focus()}
+async function preencherIA(){const texto=f('texto').value.trim(),b=$('b-ia');
+  if(texto.length<40){st('Escreva um pouco mais: conte o problema, o que você criou e o que melhorou.');f('texto').focus();return}
+  b.disabled=true;b.textContent='Preenchendo...';st('A IA está lendo sua explicação...');
+  try{const r=await fetch('/api/preencher',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({texto})});
+    const j=await r.json().catch(()=>({erro:'resposta inválida ('+r.status+')'}));if(!r.ok||j.erro)throw new Error(j.erro||('erro '+r.status));
+    preenche(j);montar();st('Campos preenchidos pela IA ✔ Confira cada um, ajuste o que precisar e clique em Montar o vídeo de novo.')}
+  catch(e){st('Não deu para preencher: '+e.message)}
+  finally{b.disabled=false;b.textContent='Preencher os campos com IA'}}
 function modelo(){$('ta').value=MODELO;atualiza()}
 function atualiza(){SEED=Math.floor(Math.random()*1e9);au=[];if(parse($('ta').value).sc.length)mostrar();else nada()}
 function montar(){
