@@ -5,32 +5,19 @@
 // passos (3 a 5, "Etapa - detalhe", um por linha), num, num2, fim.
 const PROCESSOS = [
 // ── Caminho do lead ─────────────────────────────────────────────
-{grupo:'Caminho do lead',rotulo:'Caminho do lead: tier antigo (até 01/12/2026)',
- nome:'Caminho do lead: tier antigo',tag:'',
+{grupo:'Caminho do lead',rotulo:'Caminho do lead: o que mudou com o tier novo (01/12/2026)',
+ nome:'Caminho do lead: o que mudou',tag:'',
  dor:'tier que não entregava',
- dor2:'O lead caía em seis tiers por uma matriz de porte e canal. Só o Tier 1 e o Tier 5 entregavam a conversão prometida.',
- sol:'Tier por matriz',
- sol2:'Cruza o porte do faturamento com o canal e escolhe um de {seis} tiers.',
- passos:`Formulário - o dono informa faturamento e segmento
-Porte e canal - o faturamento vira porte e a origem vira canal
-Matriz - o cruzamento dá Tier 1, 2, 3.1, 3.2, 4 ou 5
-Cadência - o lead entra na cadência do tier na Meetime
-Atendimento - SDR, closer, negócio no Pipedrive e venda`,
- num:'2 de 6',num2:'tiers entregavam a conversão que prometiam',
- fim:'A régua velha prometia mais do que entregava.'},
-{grupo:'Caminho do lead',rotulo:'Caminho do lead: tier novo por pontos (desde 01/12/2026)',
- nome:'Caminho do lead: tier novo',tag:'',
- dor:'tier que não acertava',
- dor2:'Na régua antiga, o Tier 2 prometia 13% e entregava 10,5%. O 3.1 e o 3.2 prometiam 10% e entregavam perto de 6%.',
+ dor2:'Antes, o lead caía em seis tiers por uma matriz de porte e canal. O Tier 2 prometia 13% e entregava 10,5%, e o 3.1 e o 3.2 prometiam 10% e entregavam perto de 6%.',
  sol:'Tier por pontos',
- sol2:'Soma faturamento, canal e segmento de 0 a {100} e separa em três tiers.',
- passos:`Formulário - o dono informa faturamento, segmento e canal
-Pontos - faturamento vale até 50, canal até 30 e segmento até 20
-Tier - 64 ou mais é Tier 1, de 45 a 63 Tier 2, até 44 Tier 3
-Cadência - o lead entra na cadência nova do tier na Meetime
+ sol2:'Desde 1º de dezembro, seis tiers viraram {três}, definidos por uma nota de 0 a 100.',
+ passos:`Antes - seis tiers por uma matriz de porte e canal
+Agora - nota de 0 a 100: faturamento 50, canal 30, segmento 20
+Três tiers - 64 ou mais é Tier 1, de 45 a 63 Tier 2, até 44 Tier 3
+Cadência nova - cada tier tem a sua cadência na Meetime
 Atendimento - SDR, closer, negócio no Pipedrive e venda`,
  num:'19,8%',num2:'de conversão no Tier 1, cerca de três vezes o Tier 2',
- fim:'Cada tier converte cerca de três vezes o de baixo.'},
+ fim:'Menos tiers, e cada um entrega o que promete.'},
 // ── Mídia: Meta ─────────────────────────────────────────────────
 {grupo:'Mídia: Meta',rotulo:'Otimização diária de anúncios da Meta',
  nome:'Otimização diária da Meta',tag:'',
