@@ -3,6 +3,7 @@
 // Para incluir um processo novo, copie um bloco e troque os campos.
 // Campos: grupo, rotulo (o que aparece na lista), nome, tag, dor (até 4 palavras), dor2, sol,
 // sol2 ({chaves} em UMA palavra), passos (3 a 5, "Etapa - detalhe", um por linha), num, num2, fim.
+// extra (opcional): cenas a mais no formato da aba Texto, entram depois do fluxo.
 const PROCESSOS = [
 // ── Vendas ──────────────────────────────────────────────────────
 {grupo:'Caminho do lead',rotulo:'Caminho do lead: o que mudou no tier (dez/2026)',
@@ -12,12 +13,47 @@ const PROCESSOS = [
  sol:'Tier por pontos',
  sol2:'Agora cada lead ganha uma nota de 0 a 100 e cai em só {três} tiers.',
  passos:`Antes - seis tiers, pelo porte do restaurante e o canal de origem
-Agora - nota de 0 a 100, com faturamento valendo 50, canal 30 e segmento 20
+Agora - nota de 0 a 100, somando faturamento, canal e segmento
 Três tiers - Tier 1 com 64 ou mais, Tier 2 de 45 a 63, Tier 3 até 44
 Cadência - cada tier tem a sua cadência de contato na Meetime
 Venda - o SDR agenda, o closer faz a reunião e fecha no Pipedrive`,
  num:'3 vezes',num2:'mais vendas em cada tier do que no tier de baixo',
- fim:'Menos tiers, previsão mais certa.'},
+ fim:'Menos tiers, previsão mais certa.',
+ extra:`# Como a nota é feita
+[lista]
+titulo: {Faturamento} vale até 50
+- De R$ 30 mil a mais de R$ 100 mil: 47 a 50 pontos
+- De R$ 10 mil a R$ 30 mil: 39 a 43 pontos
+- De R$ 5 mil a R$ 10 mil: 31 pontos
+- Ainda não fatura: 20 pontos
+- Até R$ 5 mil ou não sabe: 0 a 15 pontos
+fala: O faturamento por mês vale até 50 pontos. De 30 mil a mais de 100 mil, o lead leva de 47 a 50. De 10 a 30 mil, de 39 a 43. De 5 a 10 mil, 31. Quem ainda não fatura leva 20. E até 5 mil, ou quem não sabe, leva de zero a 15.
+
+[lista]
+titulo: {Canal} vale até 30
+- SEO, o Google sem anúncio: 30 pontos
+- Link na bio do Instagram: 30 pontos
+- Direto ou por IA: 26 pontos
+- Google Ads: 21 pontos
+- Meta Ads: 0 pontos
+fala: O canal, que é por onde o lead chegou, vale até 30. SEO, que é o Google sem anúncio, e link na bio levam 30. Direto ou por IA, 26. Google Ads, 21. E Meta Ads, zero.
+
+[lista]
+titulo: {Segmento} vale até 20
+- Pizzaria: 20 pontos
+- Sushi: 17 pontos
+- Marmitaria e hamburgueria: 12 pontos
+- Confeitaria e restaurante: 7 pontos
+- Pastelaria, lanchonete, açaí e outros: 0 a 5
+fala: O segmento vale até 20. Pizzaria leva 20, sushi 17, marmitaria e hamburgueria 12, confeitaria e restaurante 7. Pastelaria, lanchonete, açaiteria e outros, de zero a 5.
+
+[lista]
+titulo: na {prática}
+cor: verde
+- Pizzaria de R$ 50 mil que veio do SEO | 50 + 30 + 20 = 100 pontos: Tier 1
+- Hamburgueria de R$ 15 mil que veio do Meta Ads | 39 + 0 + 12 = 51 pontos: Tier 2
+- Lanchonete de R$ 3 mil que veio do Meta Ads | 15 + 0 + 3 = 18 pontos: Tier 3
+fala: Na prática: uma pizzaria que fatura 50 mil e chegou pelo SEO soma 100 pontos e é Tier 1. Uma hamburgueria de 15 mil que veio do Meta Ads soma 51, Tier 2. E uma lanchonete de 3 mil que veio do Meta Ads soma 18, Tier 3.`},
 // ── Anúncios no Instagram e Facebook ────────────────────────────
 {grupo:'Meta Ads (Instagram e Facebook)',rotulo:'Otimização diária dos anúncios',
  nome:'Anúncio caro pausado sozinho',tag:'',
@@ -31,7 +67,14 @@ Aplicar a regra - o mesmo limite de custo por MQL para todos
 Pausar e avisar - pausa os caros e avisa o time no Slack às 8h
 Revisar - o gestor de anúncios cuida do resto`,
  num:'R$ 360',num2:'de custo por MQL: passou disso, o anúncio para',
- fim:'Mesma regra, todo dia, para todo anúncio.'},
+ fim:'Mesma regra, todo dia, para todo anúncio.',
+ extra:`# A régua
+[lista]
+titulo: a {régua} do custo por MQL
+- Até R$ 180 por MQL | escalar: o anúncio ganha mais verba
+- De R$ 180 a R$ 360 | revisar: o gestor de tráfego olha
+- A partir de R$ 360 | pausar: a automação desliga sozinha
+fala: A régua é o custo por MQL dos últimos 7 dias. Até 180 reais, o anúncio é escalado. Entre 180 e 360, o gestor de tráfego revisa. A partir de 360, a automação pausa sozinha.`},
 {grupo:'Meta Ads (Instagram e Facebook)',rotulo:'Orçamento por conjunto de anúncios (em desenvolvimento)',
  nome:'Verba ajustada pela semana',tag:'',
  dor:'verba cortada no impulso',

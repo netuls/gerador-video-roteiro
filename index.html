@@ -587,7 +587,8 @@ const umaLinha=s=>(s||'').replace(/\s*\n+\s*/g,' ').trim();
 function aba(q){const s=q=='s';$('simples').hidden=!s;$('ta').hidden=s;$('dicas').hidden=s;$('ab-s').classList.toggle('on',s);$('ab-t').classList.toggle('on',!s)}
 function preenche(o){CAMPOS.forEach(k=>f(k).value=o[k]||'')}
 function exemplo(){preenche(EXEMPLO);montar()}
-function usarProcesso(){const i=$('f-proc').value;if(i==='')return;preenche(PROCESSOS[+i]);montar()}
+function usarProcesso(){const i=$('f-proc').value;if(i==='')return;const p=PROCESSOS[+i];preenche(p);if(!montar()||!p.extra)return;
+  const t=$('ta').value,k=t.search(/\n# [45]\. /),x='\n'+p.extra.trim()+'\n';$('ta').value=k<0?t+x:t.slice(0,k)+x+t.slice(k);atualiza()}
 (function(){const sel=$('f-proc'),g={};PROCESSOS.forEach((p,i)=>{if(!g[p.grupo]){g[p.grupo]=document.createElement('optgroup');g[p.grupo].label=p.grupo;sel.appendChild(g[p.grupo])}const o=document.createElement('option');o.value=i;o.textContent=p.rotulo;g[p.grupo].appendChild(o)})})();
 function limpar(){preenche({});f('texto').value='';f('texto').focus()}
 async function preencherIA(){const texto=f('texto').value.trim(),b=$('b-ia');
