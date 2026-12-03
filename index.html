@@ -614,7 +614,7 @@ function montar(){
   L.push('','# 2. A solução','[titulo]','titulo: '+v.sol);if(v.sol2)L.push('sub: '+v.sol2.replace(/[.]$/,''));
   L.push('fala: '+ponto('A solução: '+semChave(v.sol))+(v.sol2?' '+ponto(semChave(v.sol2)):''));
   {L.push('','# 3. O fluxo','[fluxo]','titulo: como {funciona}');passos.forEach(p=>L.push('- '+p.a+(p.b?' | '+p.b:'')));
-    const ps=passos.map(p=>{const x=semChave(p.a);return x.charAt(0).toLowerCase()+x.slice(1)});L.push('fala: Funciona assim: '+ponto(ps.length>1?ps.slice(0,-1).join(', ')+' e '+ps[ps.length-1]:ps[0]))}
+    L.push('fala: Funciona assim. '+passos.map(p=>ponto(semChave(p.a)+(p.b?': '+semChave(p.b):''))).join(' '))}
   if(v.num){const n=/\{/.test(v.num)?v.num:v.num.replace(/(\d[\d.,]*)/,'{$1}');L.push('','# 4. A prova','[numero]','titulo: '+n);if(v.num2)L.push('sub: '+v.num2);L.push('cor: verde','fala: '+ponto(semChave(v.num)+(v.num2?' '+semChave(v.num2):'')))}
   if(v.fim){L.push('','# 5. Fechamento','[citacao]','titulo: '+v.fim.replace(/[.]$/,''),'fala: '+ponto(semChave(v.fim)))}
   $('ta').value=L.join('\n')+'\n';atualiza();st('Vídeo montado ✔ Agora: 1. Gerar narração → Prévia → 2. Gravar. Para ajustar, use a aba Texto.');return true}

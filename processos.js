@@ -1,259 +1,251 @@
 // Processos da Cardápio Web prontos para virar vídeo (Modo simples > "Processos da Cardápio Web").
-// Cada um segue dor → solução → fluxo, tirado da folha do processo no Confluence ([OFF] Marketing)
-// ou do caminho do lead no banco da jornada. Para incluir um processo novo, copie um bloco e troque os campos.
-// Campos: grupo, rotulo (o que aparece na lista), nome, tag, dor, dor2, sol, sol2 ({chaves} em UMA palavra),
-// passos (3 a 5, "Etapa - detalhe", um por linha), num, num2, fim.
+// Escritos para quem NÃO é do time: sem siglas internas, cada um na ordem dor → solução → fluxo.
+// Para incluir um processo novo, copie um bloco e troque os campos.
+// Campos: grupo, rotulo (o que aparece na lista), nome, tag, dor (até 4 palavras), dor2, sol,
+// sol2 ({chaves} em UMA palavra), passos (3 a 5, "Etapa - detalhe", um por linha), num, num2, fim.
 const PROCESSOS = [
-// ── Caminho do lead ─────────────────────────────────────────────
-{grupo:'Caminho do lead',rotulo:'Caminho do lead: o que mudou com o tier novo (01/12/2026)',
- nome:'Caminho do lead: o que mudou',tag:'',
- dor:'tier que não entregava',
- dor2:'Antes, o lead caía em seis tiers por uma matriz de porte e canal. O Tier 2 prometia 13% e entregava 10,5%, e o 3.1 e o 3.2 prometiam 10% e entregavam perto de 6%.',
- sol:'Tier por pontos',
- sol2:'Desde 1º de dezembro, seis tiers viraram {três}, definidos por uma nota de 0 a 100.',
- passos:`Antes - seis tiers por uma matriz de porte e canal
-Agora - nota de 0 a 100: faturamento 50, canal 30, segmento 20
-Três tiers - 64 ou mais é Tier 1, de 45 a 63 Tier 2, até 44 Tier 3
-Cadência nova - cada tier tem a sua cadência na Meetime
-Atendimento - SDR, closer, negócio no Pipedrive e venda`,
- num:'19,8%',num2:'de conversão no Tier 1, cerca de três vezes o Tier 2',
- fim:'Menos tiers, e cada um entrega o que promete.'},
-// ── Mídia: Meta ─────────────────────────────────────────────────
-{grupo:'Mídia: Meta',rotulo:'Otimização diária de anúncios da Meta',
- nome:'Otimização diária da Meta',tag:'',
- dor:'otimização no olho',
- dor2:'A otimização era feita olhando criativo por criativo no Gerenciador. Cada dia saía de um jeito.',
- sol:'Otimização diária',
- sol2:'Aplica a mesma régua todo dia e pausa sozinha os anúncios {caros}.',
- passos:`Ler a conta - gasto e lead por anúncio, de ontem e dos 16 dias antes
-Cruzar com o CRM - lead e MQL de cada anúncio
-Aplicar a régua - escalar, revisar ou pausar pelo custo por MQL de 7 dias
-Pausar e avisar - pausa os caros e posta no alertas-ads às 8h
-Decidir o resto - o gestor de tráfego cuida de campanha e conjunto`,
- num:'R$ 360',num2:'de custo por MQL: a partir daí o anúncio é pausado',
- fim:'Mesma régua, todo dia, sem esquecer nenhum anúncio.'},
-{grupo:'Mídia: Meta',rotulo:'Orçamento por conjunto de anúncios da Meta (em desenvolvimento)',
- nome:'Orçamento por conjunto da Meta',tag:'',
- dor:'verba mexida à mão',
- dor2:'A verba de cada conjunto era mexida à mão no Gerenciador. Um dia ruim já fazia cortar.',
- sol:'Régua de conjuntos',
- sol2:'Compara o começo e o fim da semana antes de mexer na {verba}.',
- passos:`Ler 7 dias - gasto e lead de cada conjunto
-Cruzar com o CRM - custo por MQL ajustado de cada período
-Comparar períodos - dias 1 a 4 contra dias 5 a 7
-Decidir - pausar, reduzir 20%, escalar 20% ou manter
-Aprovar - o gestor de tráfego aprova e a ação é aplicada`,
- num:'20%',num2:'de verba a menos ou a mais, nunca um corte no escuro',
- fim:'Ninguém reage a um dia ruim.'},
-{grupo:'Mídia: Meta',rotulo:'Campanhas de teste de Meta Ads',
- nome:'Teste de criativos na Meta',tag:'',
- dor:'criativo sem prova',
- dor2:'Criativo novo disputava verba nas campanhas titulares sem ter provado resultado. O lead saía caro.',
+// ── Vendas ──────────────────────────────────────────────────────
+{grupo:'Vendas',rotulo:'Caminho do contato: o que mudou na régua (dez/2026)',
+ nome:'A nova régua dos contatos',tag:'',
+ dor:'previsão que não acertava',
+ dor2:'Todo restaurante que pede contato recebe uma nota de chance de virar cliente. A régua antiga separava em seis grupos, e quatro deles fechavam bem menos do que o previsto.',
+ sol:'Nova régua de pontos',
+ sol2:'Agora cada contato ganha uma nota de 0 a 100 e cai em só {três} grupos.',
+ passos:`Antes - seis grupos, por tamanho do restaurante e origem do contato
+Agora - uma nota de 0 a 100, somando faturamento, origem e tipo de restaurante
+Três grupos - nota alta, média ou baixa
+Atendimento - cada grupo recebe um ritmo de contato do time de vendas
+Venda - o vendedor faz a reunião e fecha`,
+ num:'3 vezes',num2:'mais vendas em cada grupo do que no grupo de baixo',
+ fim:'Menos grupos, previsão mais certa.'},
+// ── Anúncios no Instagram e Facebook ────────────────────────────
+{grupo:'Anúncios no Instagram e Facebook',rotulo:'Revisão diária automática dos anúncios',
+ nome:'Anúncio caro pausado sozinho',tag:'',
+ dor:'anúncio caro no ar',
+ dor2:'Alguém precisava abrir anúncio por anúncio para ver qual estava caro. Cada dia era feito de um jeito, e anúncio ruim ficava rodando.',
+ sol:'Revisão automática diária',
+ sol2:'Todo dia de manhã, uma automação confere os anúncios e pausa os {caros}.',
+ passos:`Ler - quanto cada anúncio gastou e quantos contatos trouxe
+Conferir - quantos desses contatos eram bons de verdade
+Aplicar a regra - o mesmo limite de custo para todos
+Pausar e avisar - pausa os caros e avisa o time no Slack às 8h
+Revisar - o gestor de anúncios cuida do resto`,
+ num:'R$ 360',num2:'por contato bom: passou disso, o anúncio para',
+ fim:'Mesma regra, todo dia, para todo anúncio.'},
+{grupo:'Anúncios no Instagram e Facebook',rotulo:'Ajuste semanal da verba (em desenvolvimento)',
+ nome:'Verba ajustada pela semana',tag:'',
+ dor:'verba cortada no impulso',
+ dor2:'O dinheiro de cada grupo de anúncios era ajustado na mão. Bastava um dia ruim para alguém cortar.',
+ sol:'Ajuste semanal de verba',
+ sol2:'Olha a semana inteira antes de aumentar ou diminuir a {verba}.',
+ passos:`Ler - gasto e resultado da última semana de cada grupo
+Comparar - o começo da semana contra o fim
+Decidir - pausar, cortar 20%, aumentar 20% ou manter
+Aprovar - o gestor de anúncios aprova antes de aplicar`,
+ num:'20%',num2:'é o máximo que a verba muda de uma vez',
+ fim:'Decisão pela semana, não por um dia ruim.'},
+{grupo:'Anúncios no Instagram e Facebook',rotulo:'Teste de anúncios novos',
+ nome:'Anúncio novo passa por teste',tag:'',
+ dor:'anúncio novo sem prova',
+ dor2:'Anúncio novo entrava direto nas campanhas principais, sem provar que funcionava. Muitas vezes saía caro.',
  sol:'Campanha de teste',
- sol2:'Cada criativo novo ganha a mesma verba, o mesmo prazo e um corte no {quarto} dia.',
- passos:`Receber o criativo - o time de conteúdo entrega ao gestor de tráfego
-Montar o teste - um conjunto com R$ 50 por dia, por 7 dias
-Cortar cedo - no 4º dia, sai quem passou de R$ 52 por lead
-Promover - os vencedores vão para as campanhas titulares
-Relatório - o gestor de tráfego fecha a rodada`,
- num:'40',num2:'criativos novos testados por mês',
- fim:'Só disputa verba o criativo que já provou.'},
-{grupo:'Mídia: Meta',rotulo:'Relatório semanal de agendamento e CAC da Meta',
- nome:'Relatório semanal de CAC',tag:'',
- dor:'só custo por MQL',
- dor2:'As automações da Meta julgavam só pelo custo por MQL. Faltava ver o que chegava à reunião e à venda.',
- sol:'Relatório semanal',
- sol2:'Mostra os cinco melhores e os cinco piores anúncios pelo {CAC}.',
- passos:`Ler a semana - semana fechada e os últimos 14 dias
-Somar - leads, gasto, CAC e taxa de agendamento por anúncio
-Filtrar - só quem gastou R$ 300 ou mais e está no ar há 7 dias
-Ordenar - os 5 melhores e os 5 piores
-Postar - no alertas-ads às 8h de segunda`,
+ sol2:'Todo anúncio novo é testado com o mesmo {dinheiro} e o mesmo prazo.',
+ passos:`Receber - o time de conteúdo entrega o anúncio novo
+Testar - R$ 50 por dia, durante 7 dias
+Cortar cedo - no quarto dia sai quem está caro
+Promover - os melhores vão para as campanhas principais`,
+ num:'40',num2:'anúncios novos testados por mês',
+ fim:'Só ganha dinheiro quem já provou.'},
+{grupo:'Anúncios no Instagram e Facebook',rotulo:'Relatório semanal: quais anúncios viram venda',
+ nome:'Anúncios que viram venda',tag:'',
+ dor:'olhar só o contato',
+ dor2:'Os anúncios eram julgados só pelo custo de cada contato. Ninguém via quais traziam reunião e venda.',
+ sol:'Relatório de segunda',
+ sol2:'Mostra quais anúncios trazem mais {vendas} pelo dinheiro gasto.',
+ passos:`Juntar - os números da semana que passou
+Calcular - quanto custou cada reunião e cada venda
+Filtrar - só anúncios com gasto relevante
+Postar - os 5 melhores e os 5 piores no Slack, segunda às 8h`,
  num:'',num2:'',
- fim:'Veja o que chega à venda, não só ao lead.'},
-{grupo:'Mídia: Meta',rotulo:'Análise de topo e meio de funil da Meta',
- nome:'Topo e meio de funil da Meta',tag:'',
- dor:'campanha sem avaliação',
- dor2:'As campanhas de topo e meio não geram lead, então ficavam fora da régua de custo por MQL. Ninguém avaliava.',
- sol:'Rotina de análise',
- sol2:'Mede cada etapa pelo que ela entrega e decide escalar, manter ou {pausar}.',
- passos:`Abrir o Gerenciador - levantar os indicadores de cada etapa
-Comparar - cada indicador contra o histórico da etapa
-Achar o desvio - criativo, conjunto ou público fora da margem
-Decidir - escalar, manter, reduzir ou pausar
-Registrar - alinhar troca de criativo com Conteúdo`,
+ fim:'Anúncio bom é o que vira venda.'},
+{grupo:'Anúncios no Instagram e Facebook',rotulo:'Anúncios que apresentam a marca',
+ nome:'Anúncios de apresentar a marca',tag:'',
+ dor:'anúncio sem avaliação',
+ dor2:'Alguns anúncios servem para a pessoa conhecer a marca, não para deixar contato. Por isso ninguém sabia se estavam indo bem.',
+ sol:'Análise por etapa',
+ sol2:'Mede cada anúncio pelo papel dele e decide manter ou {pausar}.',
+ passos:`Levantar - os números de cada etapa
+Comparar - com o normal daquela etapa
+Achar - o anúncio que saiu do normal
+Decidir - aumentar, manter, reduzir ou pausar`,
  num:'',num2:'',
- fim:'Cada etapa medida pelo que ela entrega.'},
-{grupo:'Mídia: Meta',rotulo:'Criativos que convertem em outros canais (C46)',
- nome:'Criativos para a C46',tag:'',
- dor:'criativo parecendo caro',
- dor2:'Alguns criativos influenciam a pessoa, que depois converte por outro caminho. Na campanha de lead pareciam caros e eram movidos à mão.',
- sol:'Automação da C46',
- sol2:'Acha esses criativos e leva para o meio de funil {sozinha}.',
- passos:`Coletar - gasto e leads da Meta dos últimos 30 dias
-Cruzar - compara com leads e MQL do CRM
-Criar o lote - conjunto, criativo e anúncio na C46
-Pausar a origem - quando o lote funciona
-Revisar - o gestor de tráfego confere o que falhou`,
+ fim:'Cada anúncio julgado pelo que ele deveria fazer.'},
+{grupo:'Anúncios no Instagram e Facebook',rotulo:'Anúncios que ajudam sem aparecer na conta',
+ nome:'Anúncio que ajuda sem aparecer',tag:'',
+ dor:'anúncio desligado injustamente',
+ dor2:'Tem anúncio que faz a pessoa conhecer a gente, mas ela vira contato por outro caminho. Na conta ele parecia caro e era desligado.',
+ sol:'Campanha de apoio',
+ sol2:'Uma automação acha esses anúncios e muda eles de {lugar} em vez de desligar.',
+ passos:`Olhar - 30 dias de gasto e contatos de cada anúncio
+Cruzar - com quem virou contato bom depois
+Mover - cria o anúncio na campanha de apoio
+Desligar o original - só depois que o novo funciona
+Revisar - o gestor de anúncios confere`,
  num:'',num2:'',
- fim:'Cada criativo no papel certo do funil.'},
-// ── Mídia: Google ───────────────────────────────────────────────
-{grupo:'Mídia: Google',rotulo:'Recomendações semanais do Google Ads',
- nome:'Recomendações do Google Ads',tag:'',
- dor:'análise item por item',
- dor2:'Cada análise da conta (termos, negativas, verba, anúncios) era rodada à mão, uma por uma.',
- sol:'Relatório semanal',
- sol2:'Toda segunda posta as recomendações e aplica só as {aprovadas}.',
- passos:`Gerar - a automação lê a conta toda segunda
-Postar - cada recomendação numerada no Slack
-Aprovar - o gestor de tráfego responde o código na thread
-Aplicar - negativas, campanhas e títulos mudam sozinhos
-Anomalias - o resumo da semana anterior`,
+ fim:'Anúncio bom, no lugar certo.'},
+// ── Anúncios no Google ──────────────────────────────────────────
+{grupo:'Anúncios no Google',rotulo:'Sugestões semanais para o Google',
+ nome:'Sugestões do Google no Slack',tag:'',
+ dor:'revisão feita na mão',
+ dor2:'Toda semana alguém revisava a conta do Google item por item: palavras, verba e textos. Levava tempo e ficava coisa para trás.',
+ sol:'Sugestões no Slack',
+ sol2:'Toda segunda chegam sugestões no Slack, e só as {aprovadas} são aplicadas.',
+ passos:`Analisar - uma automação lê a conta toda segunda
+Sugerir - posta cada sugestão numerada no Slack
+Aprovar - o gestor responde com o número da sugestão
+Aplicar - a mudança é feita sozinha`,
  num:'',num2:'',
- fim:'Aprovar vira uma palavra na thread.'},
-{grupo:'Mídia: Google',rotulo:'Shorts novos na campanha de vídeo do Google (C16)',
- nome:'Shorts na campanha de vídeo',tag:'',
- dor:'anúncio feito à mão',
- dor2:'Todo short novo do @cardapioweb precisava virar anúncio na campanha de vídeo. Isso era feito à mão.',
- sol:'Shorts na C16',
- sol2:'Toda segunda cria um anúncio para cada short {novo}.',
- passos:`Ler o canal - shorts publicados no YouTube
-Filtrar - tira os que já estão na C16 e os #TBT
-Criar - até 10 anúncios por rodada, com os textos padrão
-Avisar - o resultado no alertas-ads às 8h
-Conferir - o gestor de tráfego vê se o Google aprovou`,
+ fim:'Aprovar vira uma resposta no Slack.'},
+{grupo:'Anúncios no Google',rotulo:'Vídeos curtos do YouTube viram anúncio',
+ nome:'Vídeo curto vira anúncio',tag:'',
+ dor:'anúncio montado à mão',
+ dor2:'Cada vídeo curto novo do nosso YouTube precisava virar anúncio. Alguém tinha que lembrar e montar um por um.',
+ sol:'Anúncio automático',
+ sol2:'Toda segunda, cada vídeo curto {novo} vira anúncio no Google.',
+ passos:`Ler - os vídeos curtos publicados no YouTube
+Filtrar - tira os que já viraram anúncio
+Criar - até 10 anúncios por vez
+Avisar - o resultado no Slack às 8h
+Conferir - o gestor vê se o Google aprovou`,
  num:'',num2:'',
- fim:'Short publicado, anúncio no ar.'},
-{grupo:'Mídia: Google',rotulo:'Shorts novos na campanha de remarketing do Google (C17)',
- nome:'Shorts no remarketing',tag:'',
- dor:'remarketing sem novidade',
- dor2:'O remarketing mostra vídeo para quem já viu o @cardapioweb. Cada short novo virava anúncio à mão.',
- sol:'Shorts na C17',
- sol2:'Toda segunda leva os shorts novos para o {remarketing}.',
- passos:`Ler o canal - os 15 shorts mais recentes
-Filtrar - tira os que já estão na C17 e os #TBT
-Criar - até 5 anúncios por rodada, com a página do Google
-Postar - o resultado no Slack, mesmo sem short novo
-Conferir - o gestor de tráfego vê se o Google aprovou`,
+ fim:'Vídeo publicado, anúncio no ar.'},
+{grupo:'Anúncios no Google',rotulo:'Vídeos novos para quem já nos conhece',
+ nome:'Vídeo novo para quem já nos viu',tag:'',
+ dor:'sempre o mesmo vídeo',
+ dor2:'Quem já conhece a Cardápio Web volta a ver nossos vídeos como anúncio. Sem atualizar, via sempre os mesmos.',
+ sol:'Atualização automática',
+ sol2:'Toda segunda, os vídeos novos vão para quem já nos {conhece}.',
+ passos:`Ler - os 15 vídeos curtos mais recentes
+Filtrar - tira os que já estão no ar
+Criar - até 5 anúncios por vez
+Avisar - o resultado no Slack
+Conferir - o gestor vê se o Google aprovou`,
  num:'',num2:'',
- fim:'Quem já viu sempre vê coisa nova.'},
-// ── Criativo e páginas ──────────────────────────────────────────
-{grupo:'Criativo e páginas',rotulo:'Criação de página: do Figma ao ar',
- nome:'Do Figma ao ar',tag:'',
+ fim:'Quem já nos viu sempre vê coisa nova.'},
+// ── Site e criação ──────────────────────────────────────────────
+{grupo:'Site e criação',rotulo:'Página nova no site sem depender de ninguém',
+ nome:'Página nova sem depender de ninguém',tag:'',
  dor:'só uma pessoa sabia',
- dor2:'Só uma pessoa sabia colocar uma página no ar, e montava tudo na mão.',
- sol:'Criação de página',
- sol2:'Transforma o frame do Figma em página no {WordPress}, com formulário ligado.',
- passos:`Confirmar o frame - o designer passa projeto e nome do frame
-Abrir o Claude Code - onde a skill roda
-Fazer o pedido - frame, título, formulário e domínio
-A skill monta - lê o Figma, cria a página e tira prints
-Conferir - formulário, botões e celular`,
+ dor2:'Só uma pessoa do time sabia colocar uma página nova no site. Quando ela não podia, tudo parava.',
+ sol:'Página pelo Claude',
+ sol2:'O desenho feito no Figma vira página no site com um {pedido}.',
+ passos:`Desenho - o designer passa o desenho da página
+Pedido - a pessoa pede a página ao Claude
+Montagem - a página é criada e comparada com o desenho
+Conferir - formulário, botões e versão de celular`,
  num:'',num2:'',
  fim:'Qualquer pessoa coloca uma página no ar.'},
-{grupo:'Criativo e páginas',rotulo:'Análise semanal das páginas no Clarity',
- nome:'Páginas no Clarity',tag:'',
- dor:'Clarity esquecido',
- dor2:'O Clarity só era aberto quando alguém lembrava ou quando a página já parecia ruim.',
+{grupo:'Site e criação',rotulo:'Revisão semanal das páginas do site',
+ nome:'Revisão semanal das páginas',tag:'',
+ dor:'página piorando escondida',
+ dor2:'A ferramenta que mostra como as pessoas usam o site só era aberta quando alguém lembrava. Página ruim passava semanas sem ninguém ver.',
  sol:'Leitura semanal',
- sol2:'Toda semana compara rolagem e tempo das cinco {páginas} principais.',
- passos:`Abrir a semana - semana fechada, nos dois projetos do Clarity
-Tirar os números - sessões, rolagem e tempo ativo
-Olhar os mapas - calor e rolagem de quem piorou
-Registrar - um bloco por semana na página de registro
-Decidir - quem cuida das páginas escolhe o que muda`,
- num:'5',num2:'sugestões de melhoria na primeira leitura',
+ sol2:'Toda semana compara como as pessoas usam as cinco {páginas} principais.',
+ passos:`Abrir - os números da semana que passou
+Comparar - até onde as pessoas rolam e quanto tempo ficam
+Ver - os mapas de clique das páginas que pioraram
+Decidir - o que muda em cada página`,
+ num:'5',num2:'melhorias sugeridas já na primeira semana',
  fim:'Página que piora aparece na semana seguinte.'},
-{grupo:'Criativo e páginas',rotulo:'Reunião de Análise de Criativos',
- nome:'Análise de criativos',tag:'',
- dor:'ideia sem hora certa',
- dor2:'O resultado dos criativos só era visto no nível da campanha, e as ideias novas apareciam soltas.',
- sol:'Reunião de análise',
- sol2:'Um encontro de até {1h} para ler os criativos e juntar ideias.',
- passos:`Preparar - o gestor de tráfego reúne os resultados do ciclo
-Trazer ideias - cada pessoa chega com sugestões
-Apresentar - o que performou e os ângulos
-Discutir - as ideias viram hipóteses
-Registrar - gravação e transcrição no Drive`,
+{grupo:'Site e criação',rotulo:'Reunião de análise dos anúncios',
+ nome:'Reunião de análise dos anúncios',tag:'',
+ dor:'ideia solta',
+ dor2:'Os resultados dos anúncios só eram vistos no geral. As ideias novas surgiam soltas, sem hora para discutir.',
+ sol:'Reunião de anúncios',
+ sol2:'Um encontro fixo para ver os {resultados} e juntar ideias.',
+ passos:`Preparar - o gestor de anúncios junta os resultados
+Trazer - cada pessoa chega com ideias
+Discutir - o que funcionou e por quê
+Registrar - as melhores ideias viram testes`,
  num:'',num2:'',
- fim:'Ideia boa vira hipótese, não conversa solta.'},
-{grupo:'Criativo e páginas',rotulo:'Análise competitiva de criativos dos concorrentes',
- nome:'Análise dos concorrentes',tag:'',
- dor:'leitura sem prova',
- dor2:'A leitura dos concorrentes saía de sites e títulos de anúncio. Quando as artes foram abertas, três conclusões mudaram.',
- sol:'Análise competitiva',
- sol2:'A cada sprint lê os anúncios dos concorrentes em cima do {criativo} real.',
- passos:`Contar - anúncios ativos de cada concorrente na Biblioteca da Meta
-Ler - texto, arte, data e destino de cada criativo
-Guardar - baixa o criativo e confere a oferta no site
-Comparar - o que entrou e saiu desde a rodada anterior
-Entregar - documento com a matriz de ângulos no Drive`,
- num:'7',num2:'concorrentes acompanhados no Brasil',
- fim:'Toda leitura aponta para um anúncio de verdade.'},
-// ── Processos do time ───────────────────────────────────────────
-{grupo:'Processos do time',rotulo:'Vigias do Growth: base comum de alertas',
- nome:'Base comum dos vigias',tag:'',
+ fim:'Ideia boa vira teste, não conversa solta.'},
+{grupo:'Site e criação',rotulo:'Análise dos anúncios dos concorrentes',
+ nome:'De olho nos concorrentes',tag:'',
+ dor:'achismo sobre concorrente',
+ dor2:'O que se sabia dos concorrentes vinha só do site e do título dos anúncios. Quando abrimos as imagens, três conclusões mudaram.',
+ sol:'Análise dos concorrentes',
+ sol2:'A cada ciclo de trabalho, olhamos cada {anúncio} real dos concorrentes.',
+ passos:`Contar - quantos anúncios cada um tem no ar
+Ler - texto, imagem e para onde o anúncio leva
+Guardar - salva cada anúncio como prova
+Comparar - o que mudou desde a última vez
+Entregar - um documento para o time`,
+ num:'7',num2:'concorrentes acompanhados',
+ fim:'Toda conclusão aponta para um anúncio de verdade.'},
+// ── Jeito de trabalhar do time ──────────────────────────────────
+{grupo:'Jeito de trabalhar do time',rotulo:'Alertas que o time realmente lê',
+ nome:'Alertas que o time lê',tag:'',
  dor:'alerta que ninguém lê',
- dor2:'O canal enchia de alertas iguais e sem importância. Depois de poucos dias, ninguém mais lia.',
- sol:'Base de alertas',
- sol2:'Filtra os alertas e só manda ao canal o que é {crítico}.',
- passos:`Pedido - o vigia manda título e descrição
-Validar - recusa o incompleto e segura o que não é crítico
-Postar - o alerta crítico vai para o vigias-growth
-Ler reações - joinha ou silenciar, a cada 30 minutos
-Revisar - a cada 15 dias, aponta o vigia barulhento`,
- num:'50%',num2:'de barulho: acima disso o vigia é revisto',
- fim:'Canal limpo, time atento.'},
-{grupo:'Processos do time',rotulo:'Como criar um novo experimento de growth',
- nome:'Criar um experimento',tag:'',
- dor:'teste sem acompanhamento',
- dor2:'Cada teste era acompanhado numa planilha, à mão. A ideia ia direto para a prática e a decisão saía com dado incompleto.',
- sol:'Máquina de Experimentos',
- sol2:'Toda hipótese passa por revisão e é medida do mesmo {jeito}.',
- passos:`Estruturar - contexto, hipótese e métrica
-Aprovar - o coordenador de Growth valida a prioridade
-Cadastrar - a hipótese entra na Máquina de Experimentos
-Acompanhar - a métrica do dia é registrada
-Concluir - o pós-mortem vai para o Confluence`,
+ dor2:'Os robôs que vigiam nossos sistemas mandavam alerta demais, muitos sem importância. Em poucos dias, ninguém lia mais.',
+ sol:'Filtro de alertas',
+ sol2:'Só chega no Slack o alerta que é {urgente}.',
+ passos:`Receber - o robô manda o alerta
+Filtrar - segura o que não é urgente
+Avisar - o urgente vai para o canal do time
+Ouvir - o time reage dizendo se ajudou
+Revisar - a cada 15 dias, o robô barulhento é ajustado`,
  num:'',num2:'',
- fim:'Teste estruturado, decisão segura.'},
-{grupo:'Processos do time',rotulo:'Criação de automações do Growth',
- nome:'Criar uma automação',tag:'',
- dor:'tarefa repetida na mão',
- dor2:'Alguém repetia uma tarefa na mão todo dia. Trabalho manual atrasa e é esquecido.',
- sol:'Criação de automações',
- sol2:'Transforma o pedido em automação no ar, no n8n ou em {código}.',
- passos:`Pedido - vira card na sprint pela liderança
-Entender e esboçar - o briefing e a lógica no quadro branco
-Construir - com ou sem IA, no lugar certo
-Testar e revisar - a liderança revisa antes de ligar
+ fim:'Menos alerta, mais atenção.'},
+{grupo:'Jeito de trabalhar do time',rotulo:'Como criar um teste de crescimento',
+ nome:'Como criamos um teste',tag:'',
+ dor:'teste sem controle',
+ dor2:'Cada teste era acompanhado numa planilha, na mão. A ideia ia direto para a prática e a decisão saía com dado pela metade.',
+ sol:'Máquina de Experimentos',
+ sol2:'Toda ideia de teste é revisada antes e medida do mesmo {jeito}.',
+ passos:`Escrever - o problema, a ideia e o número que vai medir
+Aprovar - o coordenador valida a prioridade
+Cadastrar - o teste entra na Máquina de Experimentos
+Acompanhar - o número é registrado todo dia
+Concluir - o resultado fica documentado`,
+ num:'',num2:'',
+ fim:'Teste organizado, decisão segura.'},
+{grupo:'Jeito de trabalhar do time',rotulo:'Como nasce uma automação',
+ nome:'Como nasce uma automação',tag:'',
+ dor:'tarefa repetida',
+ dor2:'Tinha gente repetindo a mesma tarefa na mão todo dia. Trabalho manual atrasa e às vezes é esquecido.',
+ sol:'Pedido de automação',
+ sol2:'O pedido vira um robô que faz a tarefa {sozinho}.',
+ passos:`Pedir - o pedido entra no planejamento do time
+Desenhar - entender o problema e esboçar a solução
+Construir - montar a automação
+Testar - a liderança revisa antes de ligar
 Ligar - e acompanhar nos primeiros dias`,
  num:'',num2:'',
  fim:'O que se repete passa a acontecer sozinho.'},
-{grupo:'Processos do time',rotulo:'Criação de ferramentas e processos novos',
- nome:'Ferramentas e processos novos',tag:'',
+{grupo:'Jeito de trabalhar do time',rotulo:'Ferramenta nova sempre documentada',
+ nome:'Ferramenta nova, processo escrito',tag:'',
  dor:'mudança sem registro',
- dor2:'Uma ferramenta nova muda o jeito de trabalhar, mas ninguém percebe que um processo nasceu. Nada fica escrito.',
+ dor2:'Quando surge uma ferramenta nova, o jeito de trabalhar muda, mas ninguém escreve isso. Quem chega depois não sabe como fazer.',
  sol:'Processo de criação',
- sol2:'Leva a demanda até o jeito novo estar em uso e {escrito}.',
- passos:`Demanda - a liderança inclui na sprint
+ sol2:'Toda ferramenta nova só termina quando está em uso e {escrita}.',
+ passos:`Pedir - a liderança coloca no planejamento
 Construir - quem recebeu desenvolve
 Validar - a liderança revisa
-Comunicar - aviso na daily
-Documentar - quem criou escreve, o time adota`,
+Avisar - o time fica sabendo na reunião diária
+Documentar - quem criou escreve como funciona`,
  num:'',num2:'',
  fim:'Tudo novo, tudo registrado.'},
-{grupo:'Processos do time',rotulo:'Dado diário da planilha de acompanhamento (Slack)',
- nome:'Placar diário no Slack',tag:'',
+{grupo:'Jeito de trabalhar do time',rotulo:'Placar do dia no Slack',
+ nome:'Placar do dia no Slack',tag:'',
  dor:'número anotado à mão',
- dor2:'Para saber o número do dia de SQL, CQL e TQL, alguém entrava na RD e no Pipedrive e anotava tudo na mão.',
- sol:'Placar diário',
- sol2:'Busca os números do dia e posta no Slack antes da {meia-noite}.',
- passos:`Disparo - o n8n chama o script às 23h50
-Buscar - segmentações da RD e filtros do Pipedrive
-Calcular - total por tier e percentual de T1 a T3
-Postar - o placar no canal de alertas do Growth
-Preencher - o coordenador de Growth copia para a planilha`,
+ dor2:'Para saber quantos contatos bons chegaram no dia, alguém abria dois sistemas e anotava tudo na mão.',
+ sol:'Placar automático',
+ sol2:'Todo dia, antes da {meia-noite}, o placar do dia chega no Slack.',
+ passos:`Disparar - às 23h50, todo dia
+Buscar - os números nos dois sistemas
+Calcular - o total de cada grupo de contato
+Postar - o placar no canal do time
+Anotar - o coordenador passa para a planilha`,
  num:'',num2:'',
  fim:'Ninguém mais abre dois sistemas para anotar um número.'},
 ];
