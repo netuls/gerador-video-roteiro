@@ -262,6 +262,8 @@ h2.t{font-size:78px;font-weight:900;letter-spacing:-.015em;line-height:1.06;marg
     <h3>5. Fechamento</h3>
     <label for="f-fim">A frase que fica na cabeça</label>
     <input id="f-fim" placeholder="Só o que mudou vira alerta.">
+    <label for="f-fim2">O que a voz diz no fechamento <small>opcional: volte à dor, com "antes" e "agora"</small></label>
+    <textarea id="f-fim2" placeholder="Antes, o alerta se perdia no meio do barulho. Agora só chega o que mudou."></textarea>
   </div>
   <button class="g" onclick="montar()">Montar o vídeo</button>
   <p class="dica">Depois de montar, você pode ajustar tudo na aba <b>Texto</b>.</p>
@@ -479,13 +481,13 @@ addEventListener('keydown',e=>{if(e.code=='Space'&&tocando&&!/INPUT|TEXTAREA|BUT
 <script src="processos.js"></script>
 <script>
 // ===== modo simples: formulário que monta o roteiro (dor primeiro, solução depois) =====
-const CAMPOS=['nome','tag','dor','dor2','sol','sol2','passos','num','num2','fim'];
+const CAMPOS=['nome','tag','dor','dor2','sol','sol2','passos','num','num2','fim','fim2'];
 const EXEMPLO={nome:'Vigia de saúde do n8n',tag:'GWT-4409',
   dor:'ninguém avisa',dor2:'Quando uma automação quebra, ninguém avisa. A gente descobre pelo estrago, dias depois.',
   sol:'Vigia de saúde do n8n',sol2:'Olha o n8n a cada {10 minutos} e avisa no Slack quando algo sai do normal.',
   passos:'Lê o estado - memória do vigia\nConsulta o n8n - erros, fila e execuções\nAvalia a saúde - compara com o normal\nAvisa no Slack - só o que mudou',
   num:'55 minutos',num2:'de n8n fora do ar que o vigia pegou na madrugada',
-  fim:'Só o que mudou vira alerta.'};
+  fim:'Só o que mudou vira alerta.',fim2:'Antes, o alerta se perdia no meio do barulho. Agora só chega o que mudou.'};
 const MODELO=`# MODELO: troque o texto depois dos dois pontos. Linhas com # são ignoradas.
 # Ordem obrigatória: 1. DOR, 2. SOLUÇÃO, 3. FLUXO (como funciona). As outras cenas são opcionais.
 # Use {chaves} para destacar uma palavra. "fala:" é o que a voz vai dizer.
@@ -620,7 +622,7 @@ function montar(){
   {L.push('','# 3. O fluxo','[fluxo]','titulo: como {funciona}');passos.forEach(p=>L.push('- '+p.a+(p.b?' | '+p.b:'')));
     L.push('fala: Funciona assim. '+passos.map(p=>ponto(semChave(p.a)+(p.b?': '+semChave(p.b):''))).join(' '))}
   if(v.num){const n=/\{/.test(v.num)?v.num:v.num.replace(/(\d[\d.,]*)/,'{$1}');L.push('','# 4. A prova','[numero]','titulo: '+n);if(v.num2)L.push('sub: '+v.num2);L.push('cor: verde','fala: '+ponto(semChave(v.num)+(v.num2?' '+semChave(v.num2):'')))}
-  if(v.fim){L.push('','# 5. Fechamento','[citacao]','titulo: '+v.fim.replace(/[.]$/,''),'fala: '+ponto(semChave(v.fim)))}
+  if(v.fim){L.push('','# 5. Fechamento','[citacao]','titulo: '+v.fim.replace(/[.]$/,''),'fala: '+ponto(semChave(v.fim2||v.fim)))}
   $('ta').value=L.join('\n')+'\n';atualiza();st('Vídeo montado ✔ Agora: 1. Gerar narração → Prévia → 2. Gravar. Para ajustar, use a aba Texto.');return true}
 aba('s');
 </script>

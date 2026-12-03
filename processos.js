@@ -18,7 +18,8 @@ Três tiers - Tier 1 com 64 ou mais, Tier 2 de 45 a 63, Tier 3 até 44
 Cadência - cada tier tem a sua cadência de contato na Meetime
 Venda - o SDR agenda, o closer faz a reunião e fecha no Pipedrive`,
  num:'3 vezes',num2:'mais vendas em cada tier do que no tier de baixo',
- fim:'Menos tiers, previsão mais certa.',
+ fim:'Três tiers, previsão mais certa',
+ fim2:'Antes eram seis tiers, e quatro vendiam menos do que o previsto. Agora são três, e cada um vende três vezes mais que o de baixo.',
  extra:`# Como a nota é feita
 [lista]
 titulo: {Faturamento} vale até 50
@@ -67,7 +68,8 @@ Aplicar a regra - o mesmo limite de custo por MQL para todos
 Pausar e avisar - pausa os caros e avisa o time no Slack às 8h
 Revisar - o gestor de anúncios cuida do resto`,
  num:'R$ 360',num2:'de custo por MQL: passou disso, o anúncio para',
- fim:'Mesma regra, todo dia, para todo anúncio.',
+ fim:'Mesma regra, todo dia',
+ fim2:'Antes, cada dia era feito de um jeito. Agora, todo anúncio passa pela mesma regra toda manhã, e o caro para sozinho.',
  extra:`# A régua
 [lista]
 titulo: a {régua} do custo por MQL
@@ -86,7 +88,8 @@ Comparar - custo por MQL do começo da semana contra o fim
 Decidir - pausar, cortar 20%, aumentar 20% ou manter
 Aprovar - o gestor de anúncios aprova antes de aplicar`,
  num:'20%',num2:'é o máximo que a verba muda de uma vez',
- fim:'Decisão pela semana, não por um dia ruim.'},
+ fim:'Decisão pela semana',
+ fim2:'Antes, um dia ruim bastava para cortar a verba. Agora a decisão olha a semana inteira, muda no máximo 20% e passa pelo gestor.'},
 {grupo:'Meta Ads (Instagram e Facebook)',rotulo:'Campanhas de teste de criativos',
  nome:'Criativo novo passa por teste',tag:'',
  dor:'criativo novo sem prova',
@@ -98,7 +101,8 @@ Testar - R$ 50 por dia, durante 7 dias
 Cortar cedo - no quarto dia sai quem passou de R$ 52 por lead
 Promover - os melhores vão para as campanhas titulares`,
  num:'40',num2:'criativos novos testados por mês',
- fim:'Só ganha dinheiro quem já provou.'},
+ fim:'Só escala quem provou',
+ fim2:'Antes, criativo novo entrava direto, sem prova. Agora todo criativo passa por 7 dias de teste, e só os melhores vão para as campanhas titulares.'},
 {grupo:'Meta Ads (Instagram e Facebook)',rotulo:'Relatório semanal de CAC: quais anúncios viram venda',
  nome:'Anúncios que viram venda',tag:'',
  dor:'olhar só o MQL',
@@ -110,7 +114,8 @@ Calcular - taxa de agendamento e CAC de cada anúncio
 Filtrar - só anúncios com gasto relevante
 Postar - os 5 melhores e os 5 piores no Slack, segunda às 8h`,
  num:'',num2:'',
- fim:'Anúncio bom é o que vira venda.'},
+ fim:'Anúncio bom vira venda',
+ fim2:'Antes, o anúncio era julgado só pelo custo por MQL. Agora, toda segunda, o time vê os melhores e os piores pelo custo de cada venda.'},
 {grupo:'Meta Ads (Instagram e Facebook)',rotulo:'Topo e meio de funil: anúncios que apresentam a marca',
  nome:'Topo e meio de funil',tag:'',
  dor:'anúncio sem avaliação',
@@ -122,7 +127,8 @@ Comparar - com o normal daquela etapa
 Achar - o anúncio que saiu do normal
 Decidir - aumentar, manter, reduzir ou pausar`,
  num:'',num2:'',
- fim:'Cada anúncio julgado pelo que ele deveria fazer.'},
+ fim:'Cada anúncio, pelo seu papel',
+ fim2:'Antes, esses anúncios ficavam sem avaliação. Agora cada um é medido pelo papel que tem, e o que sai do normal é revisto.'},
 {grupo:'Meta Ads (Instagram e Facebook)',rotulo:'C46: anúncios que ajudam sem aparecer na conta',
  nome:'Anúncio que ajuda sem aparecer',tag:'',
  dor:'anúncio desligado injustamente',
@@ -135,7 +141,8 @@ Mover - cria o anúncio na C46
 Desligar o original - só depois que o novo funciona
 Revisar - o gestor de anúncios confere`,
  num:'',num2:'',
- fim:'Anúncio bom, no lugar certo.'},
+ fim:'Anúncio bom, no lugar certo',
+ fim2:'Antes, o criativo que ajudava sem aparecer na conta era desligado. Agora ele vai para a C46, e o original só sai quando o novo já funciona.'},
 // ── Anúncios no Google ──────────────────────────────────────────
 {grupo:'Google Ads',rotulo:'Recomendações semanais do Google Ads',
  nome:'Sugestões do Google no Slack',tag:'',
@@ -148,7 +155,8 @@ Sugerir - posta cada sugestão numerada no Slack
 Aprovar - o gestor responde com o número da sugestão
 Aplicar - a mudança é feita sozinha`,
  num:'',num2:'',
- fim:'Aprovar vira uma resposta no Slack.'},
+ fim:'Aprovar é responder no Slack',
+ fim2:'Antes, alguém revisava a conta item por item, e ficava coisa para trás. Agora a sugestão chega pronta, e aprovar é responder com um número.'},
 {grupo:'Google Ads',rotulo:'C16: shorts do YouTube viram anúncio',
  nome:'Shorts na C16',tag:'',
  dor:'anúncio montado à mão',
@@ -161,7 +169,8 @@ Criar - até 10 anúncios por vez
 Avisar - o resultado no Slack às 8h
 Conferir - o gestor vê se o Google aprovou`,
  num:'',num2:'',
- fim:'Vídeo publicado, anúncio no ar.'},
+ fim:'Vídeo publicado, anúncio no ar',
+ fim2:'Antes, alguém tinha que lembrar e montar cada anúncio. Agora, todo short publicado vira anúncio na C16 toda segunda, sem ninguém montar.'},
 {grupo:'Google Ads',rotulo:'C17: shorts novos no remarketing',
  nome:'Shorts no remarketing da C17',tag:'',
  dor:'remarketing sempre igual',
@@ -174,7 +183,8 @@ Criar - até 5 anúncios por vez
 Avisar - o resultado no Slack
 Conferir - o gestor vê se o Google aprovou`,
  num:'',num2:'',
- fim:'Quem já nos viu sempre vê coisa nova.'},
+ fim:'Quem já nos viu, vê coisa nova',
+ fim2:'Antes, o remarketing mostrava sempre os mesmos vídeos. Agora, toda segunda, os shorts novos entram, e quem já nos conhece sempre vê algo novo.'},
 // ── Site e criação ──────────────────────────────────────────────
 {grupo:'Site e criação',rotulo:'Criação de página: do Figma ao WordPress',
  nome:'Página nova sem depender de ninguém',tag:'',
@@ -187,7 +197,8 @@ Pedido - a pessoa pede a página ao Claude
 Montagem - a página é criada e comparada com o desenho
 Conferir - formulário, botões e versão de celular`,
  num:'',num2:'',
- fim:'Qualquer pessoa coloca uma página no ar.'},
+ fim:'Página no ar sem depender de uma pessoa',
+ fim2:'Antes, só uma pessoa colocava página no ar, e tudo parava sem ela. Agora qualquer pessoa pede ao Claude, e a página sai conferida com o desenho.'},
 {grupo:'Site e criação',rotulo:'Clarity: revisão semanal das páginas',
  nome:'Páginas no Clarity',tag:'',
  dor:'página piorando escondida',
@@ -199,7 +210,8 @@ Comparar - até onde as pessoas rolam e quanto tempo ficam
 Ver - os mapas de calor das páginas que pioraram
 Decidir - o que muda em cada página`,
  num:'5',num2:'melhorias sugeridas já na primeira semana',
- fim:'Página que piora aparece na semana seguinte.'},
+ fim:'Página que piora não passa despercebida',
+ fim2:'Antes, a página ruim passava semanas escondida. Agora, toda semana, o time vê as que pioraram e decide o que muda.'},
 {grupo:'Site e criação',rotulo:'Reunião de Análise de Criativos',
  nome:'Reunião de análise dos anúncios',tag:'',
  dor:'ideia solta',
@@ -211,7 +223,8 @@ Trazer - cada pessoa chega com ideias
 Discutir - o que funcionou e por quê
 Registrar - as melhores ideias viram hipóteses`,
  num:'',num2:'',
- fim:'Ideia boa vira teste, não conversa solta.'},
+ fim:'Ideia boa vira teste',
+ fim2:'Antes, as ideias surgiam soltas, sem hora para discutir. Agora há um encontro fixo, e as melhores viram hipóteses para testar.'},
 {grupo:'Site e criação',rotulo:'Análise dos anúncios dos concorrentes',
  nome:'De olho nos concorrentes',tag:'',
  dor:'achismo sobre concorrente',
@@ -224,7 +237,8 @@ Guardar - salva cada anúncio como prova
 Comparar - o que mudou desde a última vez
 Entregar - um documento para o time`,
  num:'7',num2:'concorrentes acompanhados',
- fim:'Toda conclusão aponta para um anúncio de verdade.'},
+ fim:'Conclusão com anúncio de verdade',
+ fim2:'Antes, o que se sabia vinha só do site e do título. Agora cada conclusão vem do anúncio real, salvo como prova, de 7 concorrentes.'},
 // ── Jeito de trabalhar do time ──────────────────────────────────
 {grupo:'Jeito de trabalhar do time',rotulo:'Vigias do Growth: alertas que o time lê',
  nome:'Alertas que o time lê',tag:'',
@@ -238,7 +252,8 @@ Avisar - o urgente vai para o canal vigias-growth
 Ouvir - o time reage dizendo se ajudou
 Revisar - a cada 15 dias, o vigia barulhento é ajustado`,
  num:'',num2:'',
- fim:'Menos alerta, mais atenção.'},
+ fim:'Menos alerta, mais atenção',
+ fim2:'Antes, tinha tanto alerta que ninguém lia mais. Agora só chega o urgente, e o vigia barulhento é ajustado a cada 15 dias.'},
 {grupo:'Jeito de trabalhar do time',rotulo:'Como criar um experimento de growth',
  nome:'Como criamos um teste',tag:'',
  dor:'teste sem controle',
@@ -251,7 +266,8 @@ Cadastrar - o teste entra na Máquina de Experimentos
 Acompanhar - o número é registrado todo dia
 Concluir - o resultado fica documentado`,
  num:'',num2:'',
- fim:'Teste organizado, decisão segura.'},
+ fim:'Teste organizado, decisão segura',
+ fim2:'Antes, a ideia ia direto para a prática e a decisão saía com dado pela metade. Agora toda ideia é revisada, medida do mesmo jeito e documentada.'},
 {grupo:'Jeito de trabalhar do time',rotulo:'Como nasce uma automação',
  nome:'Como nasce uma automação',tag:'',
  dor:'tarefa repetida',
@@ -264,7 +280,8 @@ Construir - montar a automação no n8n ou em código
 Testar - a liderança revisa antes de ligar
 Ligar - e acompanhar nos primeiros dias`,
  num:'',num2:'',
- fim:'O que se repete passa a acontecer sozinho.'},
+ fim:'O que se repete, roda sozinho',
+ fim2:'Antes, a mesma tarefa era repetida na mão todo dia. Agora o pedido vira um robô, que a liderança revisa antes de ligar.'},
 {grupo:'Jeito de trabalhar do time',rotulo:'Ferramenta nova sempre documentada',
  nome:'Ferramenta nova, processo escrito',tag:'',
  dor:'mudança sem registro',
@@ -277,7 +294,8 @@ Validar - a liderança revisa
 Avisar - o time fica sabendo na daily
 Documentar - quem criou escreve como funciona`,
  num:'',num2:'',
- fim:'Tudo novo, tudo registrado.'},
+ fim:'Tudo novo, tudo registrado',
+ fim2:'Antes, a ferramenta nova mudava o jeito de trabalhar e ninguém escrevia. Agora ela só termina quando está em uso e documentada.'},
 {grupo:'Jeito de trabalhar do time',rotulo:'Dado diário da planilha de acompanhamento no Slack',
  nome:'Placar do dia no Slack',tag:'',
  dor:'número anotado à mão',
@@ -290,5 +308,6 @@ Calcular - o total por tier e o percentual de Tier 1 a 3
 Postar - o placar no canal do time
 Anotar - o coordenador passa para a planilha`,
  num:'',num2:'',
- fim:'Ninguém mais abre dois sistemas para anotar um número.'},
+ fim:'Placar no Slack, sem anotar à mão',
+ fim2:'Antes, alguém abria a RD Station e o Pipedrive para anotar o número. Agora o placar chega sozinho no Slack, antes da meia-noite.'},
 ];

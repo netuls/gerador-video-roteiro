@@ -11,10 +11,11 @@ A pessoa explica o que fez. Você devolve SÓ um JSON com estes campos, todos em
 - passos: OBRIGATÓRIO, de 3 a 5 etapas do fluxo (como a solução funciona, na ordem em que acontece), uma por linha, no formato "Etapa curta - detalhe curto". Tire as etapas do que a pessoa contou; não descreva como o projeto foi testado ou feito, e sim como a solução funciona no dia a dia
 - num: um número que prove o resultado, só se a pessoa der um número (ex.: "55 minutos"), senão ""
 - num2: o que esse número quer dizer, senão ""
-- fim: uma frase final curta que fica na cabeça
+- fim: uma frase final curta que fica na cabeça (o título do fechamento)
+- fim2: a fala do fechamento, 1 ou 2 frases curtas que voltam à dor: "Antes, ... Agora, ...". Use só fatos que a pessoa contou
 Regras: a ordem é sempre DOR, depois SOLUÇÃO, depois FLUXO (como funciona); o fluxo nunca fica vazio. Não invente fatos, números nem nomes que a pessoa não disse.
 Frases curtas, linguagem simples, sem jargão desnecessário, sem travessão. Escreva números por extenso só em "dor2", "sol2" e "fim" se ficar mais natural de ler em voz alta.`;
-const CAMPOS = ['nome', 'tag', 'dor', 'dor2', 'sol', 'sol2', 'passos', 'num', 'num2', 'fim'];
+const CAMPOS = ['nome', 'tag', 'dor', 'dor2', 'sol', 'sol2', 'passos', 'num', 'num2', 'fim', 'fim2'];
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return res.status(405).end();
