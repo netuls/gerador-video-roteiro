@@ -30,6 +30,8 @@ button:hover{filter:brightness(1.15)}button:disabled{opacity:.45;cursor:default;
 .passo input,.passo textarea{background:#0f0719;border:1px solid #33204f;color:#efe8f7;border-radius:8px;padding:7px 8px;font:13px/1.4 'Museo Sans Rounded',system-ui,sans-serif;width:100%;min-height:0;flex:none;resize:vertical}
 .passo textarea{min-height:64px}
 .passo input:focus,.passo textarea:focus{outline:2px solid #a543fa;outline-offset:0}
+.passo select{background:#0f0719;border:1px solid #33204f;color:#efe8f7;border-radius:8px;padding:7px 8px;font:13px/1.4 'Museo Sans Rounded',system-ui,sans-serif;width:100%}
+.passo select:focus{outline:2px solid #a543fa;outline-offset:0}
 .dica{font-size:11.5px;color:#a99cc0;line-height:1.4}
 .dica b{color:#ffb600;font-weight:700}
 .linha2{display:flex;gap:6px}.linha2>*{flex:1;min-width:0}
@@ -210,6 +212,11 @@ h2.t{font-size:78px;font-weight:900;letter-spacing:-.015em;line-height:1.06;marg
   <button id="ab-t" onclick="aba('t')">Texto (avançado)</button>
 </div>
 <div id="simples">
+  <div class="passo">
+    <h3>Processos da Cardápio Web <small>já vêm prontos</small></h3>
+    <label for="f-proc">Escolha um processo documentado e o roteiro sai montado na ordem dor, solução e fluxo.</label>
+    <select id="f-proc" onchange="usarProcesso()"><option value="">Escolha um processo</option></select>
+  </div>
   <div class="passo ia">
     <h3>Explique com suas palavras <small>a IA preenche os campos</small></h3>
     <label for="f-texto">Conte o que você fez: qual era o problema, o que você criou, como funciona e o que melhorou.</label>
@@ -466,6 +473,7 @@ function pausar(){if(!tocando)return;const btn=$('b-pausa');
 addEventListener('keydown',e=>{if(e.code=='Space'&&tocando&&!/INPUT|TEXTAREA|BUTTON/.test(document.activeElement.tagName)){e.preventDefault();pausar()}});
 
 </script>
+<script src="processos.js"></script>
 <script>
 // ===== modo simples: formulário que monta o roteiro (dor primeiro, solução depois) =====
 const CAMPOS=['nome','tag','dor','dor2','sol','sol2','passos','num','num2','fim'];
@@ -579,6 +587,8 @@ const umaLinha=s=>(s||'').replace(/\s*\n+\s*/g,' ').trim();
 function aba(q){const s=q=='s';$('simples').hidden=!s;$('ta').hidden=s;$('dicas').hidden=s;$('ab-s').classList.toggle('on',s);$('ab-t').classList.toggle('on',!s)}
 function preenche(o){CAMPOS.forEach(k=>f(k).value=o[k]||'')}
 function exemplo(){preenche(EXEMPLO);montar()}
+function usarProcesso(){const i=$('f-proc').value;if(i==='')return;preenche(PROCESSOS[+i]);montar()}
+(function(){const sel=$('f-proc'),g={};PROCESSOS.forEach((p,i)=>{if(!g[p.grupo]){g[p.grupo]=document.createElement('optgroup');g[p.grupo].label=p.grupo;sel.appendChild(g[p.grupo])}const o=document.createElement('option');o.value=i;o.textContent=p.rotulo;g[p.grupo].appendChild(o)})})();
 function limpar(){preenche({});f('texto').value='';f('texto').focus()}
 async function preencherIA(){const texto=f('texto').value.trim(),b=$('b-ia');
   if(texto.length<40){st('Escreva um pouco mais: conte o problema, o que você criou e o que melhorou.');f('texto').focus();return}
