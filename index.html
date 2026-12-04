@@ -9,7 +9,7 @@
 body{background:#0d0618;color:#efe8f7;font:14px 'Museo Sans Rounded',system-ui,sans-serif;display:flex;height:100vh;overflow:hidden}
 
 /* ===== painel da esquerda ===== */
-#ui{width:400px;flex:none;padding:16px;display:flex;flex-direction:column;gap:8px;background:#170b26;border-right:1px solid #2c1a45}
+#ui{width:400px;flex:none;padding:16px;display:flex;flex-direction:column;gap:8px;overflow-y:auto;background:#170b26;border-right:1px solid #2c1a45}
 #ui h2{font-size:16px;font-weight:900;display:flex;align-items:center;gap:8px}
 textarea{background:#0f0719;border:1px solid #33204f;color:#efe8f7;border-radius:10px;padding:10px;width:100%;flex:1;font:12.5px/1.45 Consolas,monospace;resize:none;min-height:200px}
 .r{display:flex;gap:6px}
@@ -21,7 +21,7 @@ button:hover{filter:brightness(1.15)}button:disabled{opacity:.45;cursor:default;
 .abas{display:flex;gap:4px;background:#0f0719;border:1px solid #33204f;border-radius:10px;padding:3px;flex:none}
 .abas button{flex:1;padding:7px;border:0;background:transparent;font-size:13px}
 .abas button.on{background:#a543fa}
-#simples{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding-right:4px;min-height:0}
+#simples{flex:none;display:flex;flex-direction:column;gap:12px}
 #simples[hidden],#ta[hidden],#dicas[hidden]{display:none}
 .passo{background:#1f1033;border:1px solid #33204f;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px}
 .passo h3{font-size:13px;font-weight:900;color:#ffb600;display:flex;gap:6px;align-items:baseline}
@@ -32,7 +32,8 @@ button:hover{filter:brightness(1.15)}button:disabled{opacity:.45;cursor:default;
 .passo input:focus,.passo textarea:focus{outline:2px solid #a543fa;outline-offset:0}
 .passo select{background:#0f0719;border:1px solid #33204f;color:#efe8f7;border-radius:8px;padding:7px 8px;font:13px/1.4 'Museo Sans Rounded',system-ui,sans-serif;width:100%}
 .passo select:focus{outline:2px solid #a543fa;outline-offset:0}
-.dica{font-size:11.5px;color:#a99cc0;line-height:1.4}
+.etapa{font-size:14px;font-weight:900;color:#fff;margin-top:4px;flex:none}
+.dica{flex:none;font-size:11.5px;color:#a99cc0;line-height:1.4}
 .dica b{color:#ffb600;font-weight:700}
 .linha2{display:flex;gap:6px}.linha2>*{flex:1;min-width:0}
 .passo.ia{border-color:#a543fa;background:#24103d}.passo.ia textarea{min-height:110px}
@@ -207,70 +208,69 @@ h2.t{font-size:78px;font-weight:900;letter-spacing:-.015em;line-height:1.06;marg
 </style></head><body>
 <div id="ui">
 <h2><img id="lg" style="height:36px">Vídeo a partir do roteiro</h2>
+<p class="dica">Só 3 passos: <b>conte o processo</b>, <b>confira o roteiro</b> e <b>grave o vídeo</b>.</p>
 <div class="abas" role="tablist">
   <button id="ab-s" class="on" onclick="aba('s')">Modo simples</button>
   <button id="ab-t" onclick="aba('t')">Texto (avançado)</button>
 </div>
 <div id="simples">
-  <div class="passo">
-    <h3>Processos da Cardápio Web <small>já vêm prontos</small></h3>
-    <label for="f-proc">Escolha um processo documentado e o roteiro sai montado na ordem dor, solução e fluxo.</label>
-    <select id="f-proc" onchange="usarProcesso()"><option value="">Escolha um processo</option></select>
-  </div>
   <div class="passo ia">
-    <h3>Explique com suas palavras <small>a IA preenche os campos</small></h3>
-    <label for="f-texto">Conte o que você fez: qual era o problema, o que você criou, como funciona e o que melhorou.</label>
+    <h3>Passo 1 · Conte o processo <small>do seu jeito, sem formato</small></h3>
+    <label for="f-texto">Escreva qual era o problema, o que foi criado, como funciona e o que melhorou.</label>
     <textarea id="f-texto" placeholder="Ex.: Quando uma automação do n8n quebrava ninguém ficava sabendo, a gente só descobria dias depois. Criei um vigia que olha o n8n a cada 10 minutos, compara com o normal e avisa no Slack. Na madrugada do dia 24 ele pegou 55 minutos de n8n fora do ar. Card GWT-4409."></textarea>
-    <button class="g" id="b-ia" onclick="preencherIA()">Preencher os campos com IA</button>
+    <button class="g" id="b-ia" onclick="preencherIA()">Preencher o roteiro com IA</button>
+    <div class="r"><button onclick="exemplo()">Ver um exemplo pronto</button><button onclick="limpar()">Limpar tudo</button></div>
   </div>
-  <div class="r"><button onclick="exemplo()">Ver um exemplo pronto</button><button onclick="limpar()">Começar do zero</button></div>
-  <button onclick="copiarExemplo(this)">Copiar exemplo completo</button>
+  <h3 class="etapa">Passo 2 · Confira o roteiro</h3>
+  <p class="dica">A IA preenche os campos abaixo. Corrija o que quiser. <b>Dor, solução e como funciona são obrigatórios</b>; o resto é opcional.</p>
   <div class="passo">
-    <h3>Sobre o vídeo</h3>
+    <h3>Identificação <small>opcional</small></h3>
     <div class="linha2">
-      <div><label for="f-nome">Nome</label><input id="f-nome" placeholder="Vigia de saúde do n8n"></div>
-      <div><label for="f-tag">Card</label><input id="f-tag" placeholder="GWT-4409"></div>
+      <div><label for="f-nome">Nome do vídeo</label><input id="f-nome" placeholder="Vigia de saúde do n8n"></div>
+      <div><label for="f-tag">Card do Jira</label><input id="f-tag" placeholder="GWT-4409"></div>
     </div>
   </div>
   <div class="passo">
-    <h3>1. A dor <small>o problema, antes da solução</small></h3>
-    <label for="f-dor">A dor em poucas palavras (vira o título grande)</label>
+    <h3>A dor <small>o problema de antes · obrigatório</small></h3>
+    <label for="f-dor">Título curto (aparece grande na tela)</label>
     <input id="f-dor" placeholder="ninguém avisa">
-    <label for="f-dor2">Explique a dor em uma ou duas frases</label>
+    <label for="f-dor2">O que acontecia, em uma ou duas frases (a voz fala isso)</label>
     <textarea id="f-dor2" placeholder="Quando uma automação quebra, ninguém avisa. A gente descobre pelo estrago."></textarea>
   </div>
   <div class="passo">
-    <h3>2. A solução</h3>
-    <label for="f-sol">Nome da solução</label>
+    <h3>A solução <small>o que foi criado · obrigatório</small></h3>
+    <label for="f-sol">Nome</label>
     <input id="f-sol" placeholder="Vigia de saúde do n8n">
     <label for="f-sol2">O que ela faz, em uma frase</label>
     <textarea id="f-sol2" placeholder="Olha o n8n a cada {10 minutos} e avisa no Slack."></textarea>
   </div>
   <div class="passo">
-    <h3>3. O fluxo: como funciona <small>obrigatório, de 3 a 5 etapas</small></h3>
-    <label for="f-passos">Uma etapa por linha, na ordem em que acontece. Explique cada uma depois de um traço.</label>
+    <h3>Como funciona <small>de 3 a 5 etapas · obrigatório</small></h3>
+    <label for="f-passos">Uma etapa por linha, na ordem. Depois de um traço (-), explique a etapa.</label>
     <textarea id="f-passos" placeholder="Lê o estado - memória do vigia&#10;Consulta o n8n - erros e fila&#10;Avisa no Slack - só o que mudou"></textarea>
   </div>
   <div class="passo">
-    <h3>4. Um número que prova <small>opcional</small></h3>
+    <h3>Um número que prova <small>opcional</small></h3>
     <div class="linha2">
       <div style="flex:.6"><label for="f-num">Número</label><input id="f-num" placeholder="55 minutos"></div>
       <div><label for="f-num2">O que esse número quer dizer</label><input id="f-num2" placeholder="de n8n fora do ar que o vigia pegou"></div>
     </div>
   </div>
   <div class="passo">
-    <h3>5. Fechamento</h3>
-    <label for="f-fim">A frase que fica na cabeça</label>
+    <h3>Fechamento <small>opcional</small></h3>
+    <label for="f-fim">Frase final (aparece na tela)</label>
     <input id="f-fim" placeholder="Só o que mudou vira alerta.">
-    <label for="f-fim2">O que a voz diz no fechamento <small>opcional: volte à dor, com "antes" e "agora"</small></label>
+    <label for="f-fim2">O que a voz diz no fim <small>dica: "Antes… Agora…"</small></label>
     <textarea id="f-fim2" placeholder="Antes, o alerta se perdia no meio do barulho. Agora só chega o que mudou."></textarea>
   </div>
-  <button class="g" onclick="montar()">Montar o vídeo</button>
-  <p class="dica">Depois de montar, você pode ajustar tudo na aba <b>Texto</b>.</p>
+  <button class="g" onclick="montar()">Montar o vídeo na tela</button>
+  <p class="dica">Depois de montar, siga para o <b>Passo 3</b> logo abaixo. Para ajustar cena por cena, use a aba <b>Texto (avançado)</b>.</p>
 </div>
 <textarea id="ta" spellcheck="false" placeholder="Escreva aqui as cenas do vídeo: nome:, tag: e cada cena começando com [tipo]."></textarea>
-<div id="dicas"><div class="r"><button onclick="modelo()">Colar modelo explicado</button><button onclick="copiarExemplo(this)">Copiar exemplo completo</button></div></div>
-<div class="r"><button onclick="prep()">1. Gerar narração</button><button onclick="play()">Prévia</button><button id="b-pausa" onclick="pausar()" disabled title="Pausar ou continuar a prévia (barra de espaço)">⏸ Pausar</button></div>
+<div id="dicas"><div class="r"><button onclick="copiarExemplo(this)">Copiar exemplo completo</button></div></div>
+<h3 class="etapa">Passo 3 · Gere a voz e grave</h3>
+<p class="dica">Primeiro <b>gere a narração</b> (leva alguns segundos). Depois <b>grave</b>: o vídeo baixa sozinho quando terminar.</p>
+<div class="r"><button onclick="prep()">1. Gerar narração</button><button onclick="play()">Ouvir prévia</button><button id="b-pausa" onclick="pausar()" disabled title="Pausar ou continuar a prévia (barra de espaço)">⏸ Pausar</button></div>
 <button class="rd" onclick="gravar()">2. ● Gravar vídeo</button>
 <div id="st"></div>
 </div>
@@ -452,7 +452,7 @@ const els=[...$('sc').querySelectorAll('.a')],T=tempos(els,s.fala,a&&a.duration?
 els.forEach((e,k)=>agenda(()=>{e.classList.add('on');if(e.dataset.h)e.style.height=e.dataset.h;if(e.dataset.w)e.style.width=e.dataset.w;if(e.dataset.n)contar(e)},T[k]*1000));
 await aguarda(d*1000-(i<N-1?TT:0))}
 if(!stop)st('Fim. '+desc(E))}finally{fimPausa()}}
-async function gravar(){if(!au.length){st('Gere a narração primeiro (botão 1).');return}
+async function gravar(){if(!au.length){st('Primeiro clique em “1. Gerar narração”.');return}
 const nomeArq=((parse($('ta').value).g.nome||'').replace(/[{}]/g,'').replace(/[\/:*?"<>|\r\n]+/g,' ').replace(/\s+/g,' ').trim().slice(0,100).trim())||'video';
 const s=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:30},audio:true,preferCurrentTab:true});
 const mt=['video/mp4;codecs=avc1,mp4a.40.2','video/webm;codecs=vp9,opus','video/webm'].find(t=>MediaRecorder.isTypeSupported(t)),ch=[],mr=new MediaRecorder(s,{mimeType:mt,videoBitsPerSecond:12e6});
@@ -478,7 +478,6 @@ function pausar(){if(!tocando)return;const btn=$('b-pausa');
 addEventListener('keydown',e=>{if(e.code=='Space'&&tocando&&!/INPUT|TEXTAREA|BUTTON/.test(document.activeElement.tagName)){e.preventDefault();pausar()}});
 
 </script>
-<script src="processos.js"></script>
 <script>
 // ===== modo simples: formulário que monta o roteiro (dor primeiro, solução depois) =====
 const CAMPOS=['nome','tag','dor','dor2','sol','sol2','passos','num','num2','fim','fim2'];
@@ -592,9 +591,6 @@ const umaLinha=s=>(s||'').replace(/\s*\n+\s*/g,' ').trim();
 function aba(q){const s=q=='s';$('simples').hidden=!s;$('ta').hidden=s;$('dicas').hidden=s;$('ab-s').classList.toggle('on',s);$('ab-t').classList.toggle('on',!s)}
 function preenche(o){CAMPOS.forEach(k=>f(k).value=o[k]||'')}
 function exemplo(){preenche(EXEMPLO);montar()}
-function usarProcesso(){const i=$('f-proc').value;if(i==='')return;const p=PROCESSOS[+i];preenche(p);if(!montar()||!p.extra)return;
-  const t=$('ta').value,k=t.search(/\n# [45]\. /),x='\n'+p.extra.trim()+'\n';$('ta').value=k<0?t+x:t.slice(0,k)+x+t.slice(k);atualiza()}
-(function(){const sel=$('f-proc'),g={};PROCESSOS.forEach((p,i)=>{if(!g[p.grupo]){g[p.grupo]=document.createElement('optgroup');g[p.grupo].label=p.grupo;sel.appendChild(g[p.grupo])}const o=document.createElement('option');o.value=i;o.textContent=p.rotulo;g[p.grupo].appendChild(o)})})();
 function limpar(){preenche({});f('texto').value='';f('texto').focus()}
 async function preencherIA(){const texto=f('texto').value.trim(),b=$('b-ia');
   if(texto.length<40){st('Escreva um pouco mais: conte o problema, o que você criou e o que melhorou.');f('texto').focus();return}
@@ -603,15 +599,15 @@ async function preencherIA(){const texto=f('texto').value.trim(),b=$('b-ia');
     const j=await r.json().catch(()=>({erro:'resposta inválida ('+r.status+')'}));if(!r.ok||j.erro)throw new Error(j.erro||('erro '+r.status));
     preenche(j);if(montar())st('Campos preenchidos pela IA ✔ Confira cada um, ajuste o que precisar e clique em Montar o vídeo de novo.')}
   catch(e){st('Não deu para preencher: '+e.message)}
-  finally{b.disabled=false;b.textContent='Preencher os campos com IA'}}
+  finally{b.disabled=false;b.textContent='Preencher o roteiro com IA'}}
 function modelo(){$('ta').value=MODELO;atualiza()}
 function atualiza(){SEED=Math.floor(Math.random()*1e9);au=[];if(parse($('ta').value).sc.length)mostrar();else nada()}
 function montar(){
   const v={};CAMPOS.forEach(k=>v[k]=umaLinha(k=='passos'?'':f(k).value));
   const passos=f('passos').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,5).map(x=>{const p=x.split(/\s+[-–|]\s+/);return{a:p[0].trim(),b:(p.slice(1).join(' ')||'').trim()}});
-  if(!v.dor){st('Falta a dor (passo 1): todo vídeo começa pelo problema.');f('dor').focus();return}
-  if(!v.sol){st('Falta a solução (passo 2).');f('sol').focus();return}
-  if(passos.length<3){st('Falta o fluxo (passo 3): escreva de 3 a 5 etapas de como funciona, uma por linha.');f('passos').focus();return}
+  if(!v.dor){st('Falta a dor: todo vídeo começa pelo problema.');f('dor').focus();return}
+  if(!v.sol){st('Falta a solução.');f('sol').focus();return}
+  if(passos.length<3){st('Falta o “Como funciona”: escreva de 3 a 5 etapas de como funciona, uma por linha.');f('passos').focus();return}
   const L=[];
   L.push('nome: '+(v.nome||v.sol));if(v.tag)L.push('tag: '+v.tag);
   L.push('','# 1. A dor','[destaque]','titulo: '+v.dor);
@@ -623,7 +619,7 @@ function montar(){
     L.push('fala: Funciona assim. '+passos.map(p=>ponto(semChave(p.a)+(p.b?': '+semChave(p.b):''))).join(' '))}
   if(v.num){const n=/\{/.test(v.num)?v.num:v.num.replace(/(\d[\d.,]*)/,'{$1}');L.push('','# 4. A prova','[numero]','titulo: '+n);if(v.num2)L.push('sub: '+v.num2);L.push('cor: verde','fala: '+ponto(semChave(v.num)+(v.num2?' '+semChave(v.num2):'')))}
   if(v.fim){L.push('','# 5. Fechamento','[citacao]','titulo: '+v.fim.replace(/[.]$/,''),'fala: '+ponto(semChave(v.fim2||v.fim)))}
-  $('ta').value=L.join('\n')+'\n';atualiza();st('Vídeo montado ✔ Agora: 1. Gerar narração → Prévia → 2. Gravar. Para ajustar, use a aba Texto.');return true}
+  $('ta').value=L.join('\n')+'\n';atualiza();st('Roteiro montado ✔ Agora é o Passo 3: clique em “1. Gerar narração” e depois em “2. ● Gravar vídeo”.');return true}
 aba('s');
 </script>
 </body></html>
