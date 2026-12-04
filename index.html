@@ -209,10 +209,6 @@ h2.t{font-size:78px;font-weight:900;letter-spacing:-.015em;line-height:1.06;marg
 <div id="ui">
 <h2><img id="lg" style="height:36px">Vídeo a partir do roteiro</h2>
 <p class="dica">Só 3 passos: <b>conte o processo</b>, <b>confira o roteiro</b> e <b>grave o vídeo</b>.</p>
-<div class="abas" role="tablist">
-  <button id="ab-s" class="on" onclick="aba('s')">Modo simples</button>
-  <button id="ab-t" onclick="aba('t')">Texto (avançado)</button>
-</div>
 <div id="simples">
   <div class="passo ia">
     <h3>Passo 1 · Conte o processo <small>do seu jeito, sem formato</small></h3>
@@ -264,10 +260,9 @@ h2.t{font-size:78px;font-weight:900;letter-spacing:-.015em;line-height:1.06;marg
     <textarea id="f-fim2" placeholder="Antes, o alerta se perdia no meio do barulho. Agora só chega o que mudou."></textarea>
   </div>
   <button class="g" onclick="montar()">Montar o vídeo na tela</button>
-  <p class="dica">Depois de montar, siga para o <b>Passo 3</b> logo abaixo. Para ajustar cena por cena, use a aba <b>Texto (avançado)</b>.</p>
+  <p class="dica">Depois de montar, siga para o <b>Passo 3</b> logo abaixo.</p>
 </div>
 <textarea id="ta" spellcheck="false" placeholder="Escreva aqui as cenas do vídeo: nome:, tag: e cada cena começando com [tipo]."></textarea>
-<div id="dicas"><div class="r"><button onclick="copiarExemplo(this)">Copiar exemplo completo</button></div></div>
 <h3 class="etapa">Passo 3 · Gere a voz e grave</h3>
 <p class="dica">Primeiro <b>gere a narração</b> (leva alguns segundos). Depois <b>grave</b>: o vídeo baixa sozinho quando terminar.</p>
 <div class="r"><button onclick="prep()">1. Gerar narração</button><button onclick="play()">Ouvir prévia</button><button id="b-pausa" onclick="pausar()" disabled title="Pausar ou continuar a prévia (barra de espaço)">⏸ Pausar</button></div>
@@ -588,7 +583,6 @@ const f=k=>$('f-'+k);
 const ponto=s=>{s=(s||'').trim();return s&&!/[.!?…]$/.test(s)?s+'.':s};
 const semChave=s=>(s||'').replace(/[{}]/g,'');
 const umaLinha=s=>(s||'').replace(/\s*\n+\s*/g,' ').trim();
-function aba(q){const s=q=='s';$('simples').hidden=!s;$('ta').hidden=s;$('dicas').hidden=s;$('ab-s').classList.toggle('on',s);$('ab-t').classList.toggle('on',!s)}
 function preenche(o){CAMPOS.forEach(k=>f(k).value=o[k]||'')}
 function exemplo(){preenche(EXEMPLO);montar()}
 function limpar(){preenche({});f('texto').value='';f('texto').focus()}
@@ -620,6 +614,6 @@ function montar(){
   if(v.num){const n=/\{/.test(v.num)?v.num:v.num.replace(/(\d[\d.,]*)/,'{$1}');L.push('','# 4. A prova','[numero]','titulo: '+n);if(v.num2)L.push('sub: '+v.num2);L.push('cor: verde','fala: '+ponto(semChave(v.num)+(v.num2?' '+semChave(v.num2):'')))}
   if(v.fim){L.push('','# 5. Fechamento','[citacao]','titulo: '+v.fim.replace(/[.]$/,''),'fala: '+ponto(semChave(v.fim2||v.fim)))}
   $('ta').value=L.join('\n')+'\n';atualiza();st('Roteiro montado ✔ Agora é o Passo 3: clique em “1. Gerar narração” e depois em “2. ● Gravar vídeo”.');return true}
-aba('s');
+$('ta').hidden=true;
 </script>
 </body></html>
