@@ -448,12 +448,18 @@ els.forEach((e,k)=>agenda(()=>{e.classList.add('on');if(e.dataset.h)e.style.heig
 await aguarda(d*1000-(i<N-1?TT:0))}
 if(!stop)st('Fim. '+desc(E))}finally{fimPausa()}}
 async function gravar(){if(!au.length){st('Primeiro clique em “1. Gerar narração”.');return}
+if(tocando){st('A prévia está tocando. Aperte Esc e clique em “2. ● Gravar vídeo” de novo.');return}
 const nomeArq=((parse($('ta').value).g.nome||'').replace(/[{}]/g,'').replace(/[\/:*?"<>|\r\n]+/g,' ').replace(/\s+/g,' ').trim().slice(0,100).trim())||'video';
-const s=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:30},audio:true,preferCurrentTab:true});
+let s;try{s=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:30},audio:true,preferCurrentTab:true})}
+catch(e){st('A gravação não começou: o compartilhamento foi cancelado. Clique em “2. ● Gravar vídeo” de novo e permita compartilhar esta guia.');return}
+if(!s.getAudioTracks().length){s.getTracks().forEach(t=>t.stop());st('Faltou o áudio. Clique em “2. ● Gravar vídeo” de novo e, na janela do Chrome, marque “Compartilhar áudio da guia”.');return}
 const mt=['video/mp4;codecs=avc1,mp4a.40.2','video/webm;codecs=vp9,opus','video/webm'].find(t=>MediaRecorder.isTypeSupported(t)),ch=[],mr=new MediaRecorder(s,{mimeType:mt,videoBitsPerSecond:12e6});
-mr.ondataavailable=e=>ch.push(e.data);
-mr.onstop=()=>{const l=document.createElement('a');l.href=URL.createObjectURL(new Blob(ch,{type:mt}));l.download=nomeArq+'.'+(mt.includes('mp4')?'mp4':'webm');l.click();st('Vídeo baixado ✔')};
-await $('wrap').requestFullscreen();await sleep(1000);mr.start();await play();await sleep(1000);mr.stop();s.getTracks().forEach(t=>t.stop());document.exitFullscreen()}
+mr.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
+mr.onstop=()=>{const url=URL.createObjectURL(new Blob(ch,{type:mt})),nome=nomeArq+'.'+(mt.includes('mp4')?'mp4':'webm'),l=document.createElement('a');
+l.href=url;l.download=nome;document.body.appendChild(l);l.click();l.remove();
+const x=$('st');x.textContent='Vídeo pronto ✔ Ele deve estar na pasta Downloads. Se não estiver, ';const k=document.createElement('a');k.href=url;k.download=nome;k.textContent='clique aqui para baixar';k.style.color='#fff';x.appendChild(k)};
+try{try{await $('wrap').requestFullscreen()}catch(e){}await sleep(1000);mr.start();await play();await sleep(1000)}
+finally{if(mr.state!=='inactive')mr.stop();s.getTracks().forEach(t=>t.stop());if(document.fullscreenElement)document.exitFullscreen()}}
 addEventListener('keydown',e=>{if(e.key=='Escape')stop=true});
 // ---- pausa da prévia: relógio que para enquanto está pausado ----
 let pausado=false,tPausa=0,somaPausa=0,fila=[],audioAtual=null,barra=null,tocando=false;
