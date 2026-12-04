@@ -32,6 +32,7 @@ button:hover{filter:brightness(1.15)}button:disabled{opacity:.45;cursor:default;
 .passo input:focus,.passo textarea:focus{outline:2px solid #a543fa;outline-offset:0}
 .passo select{background:#0f0719;border:1px solid #33204f;color:#efe8f7;border-radius:8px;padding:7px 8px;font:13px/1.4 'Museo Sans Rounded',system-ui,sans-serif;width:100%}
 .passo select:focus{outline:2px solid #a543fa;outline-offset:0}
+.barra{height:5px;background:#33204f;border-radius:3px;overflow:hidden;flex:none}.barra i{display:block;height:100%;background:#a543fa;transition:width .25s}.passo label.q{font-size:16px;color:#fff;font-weight:900;line-height:1.25}.passo .dica{font-size:12px;color:#a99cc0;margin:0}
 .etapa{font-size:14px;font-weight:900;color:#fff;margin-top:4px;flex:none}
 .dica{flex:none;font-size:11.5px;color:#a99cc0;line-height:1.4}
 .dica b{color:#ffb600;font-weight:700}
@@ -210,15 +211,11 @@ h2.t{font-size:78px;font-weight:900;letter-spacing:-.015em;line-height:1.06;marg
 <h2><img id="lg" style="height:36px">Vídeo a partir do roteiro</h2>
 <p class="dica">Só 3 passos: <b>conte o processo</b>, <b>confira o roteiro</b> e <b>grave o vídeo</b>.</p>
 <div id="simples">
-  <div class="passo ia">
-    <h3>Passo 1 · Conte o processo <small>do seu jeito, sem formato</small></h3>
-    <label for="f-texto">Escreva qual era o problema, o que foi criado, como funciona e o que melhorou.</label>
-    <textarea id="f-texto" placeholder="Ex.: Quando uma automação do n8n quebrava ninguém ficava sabendo, a gente só descobria dias depois. Criei um vigia que olha o n8n a cada 10 minutos, compara com o normal e avisa no Slack. Na madrugada do dia 24 ele pegou 55 minutos de n8n fora do ar. Card GWT-4409."></textarea>
-    <button class="g" id="b-ia" onclick="preencherIA()">Preencher o roteiro com IA</button>
-    <div class="r"><button onclick="exemplo()">Ver um exemplo pronto</button><button onclick="limpar()">Limpar tudo</button></div>
-  </div>
+  <div class="passo ia" id="wz"></div>
+  <div class="r"><button onclick="exemplo()">Ver um exemplo pronto</button><button onclick="limpar()">Começar de novo</button></div>
+  <div id="rev" hidden>
   <h3 class="etapa">Passo 2 · Confira o roteiro</h3>
-  <p class="dica">A IA preenche os campos abaixo. Corrija o que quiser. <b>Dor, solução e como funciona são obrigatórios</b>; o resto é opcional.</p>
+  <p class="dica">Corrija o que quiser. Se mudar algo, clique em <b>Montar o vídeo na tela</b> de novo.</p>
   <div class="passo">
     <h3>Identificação <small>opcional</small></h3>
     <div class="linha2">
@@ -260,7 +257,9 @@ h2.t{font-size:78px;font-weight:900;letter-spacing:-.015em;line-height:1.06;marg
     <textarea id="f-fim2" placeholder="Antes, o alerta se perdia no meio do barulho. Agora só chega o que mudou."></textarea>
   </div>
   <button class="g" onclick="montar()">Montar o vídeo na tela</button>
+  <button onclick="voltarPerguntas()">← Voltar às perguntas</button>
   <p class="dica">Depois de montar, siga para o <b>Passo 3</b> logo abaixo.</p>
+  </div>
 </div>
 <textarea id="ta" spellcheck="false" placeholder="Escreva aqui as cenas do vídeo: nome:, tag: e cada cena começando com [tipo]."></textarea>
 <h3 class="etapa">Passo 3 · Gere a voz e grave</h3>
@@ -590,16 +589,42 @@ const ponto=s=>{s=(s||'').trim();return s&&!/[.!?…]$/.test(s)?s+'.':s};
 const semChave=s=>(s||'').replace(/[{}]/g,'');
 const umaLinha=s=>(s||'').replace(/\s*\n+\s*/g,' ').trim();
 function preenche(o){CAMPOS.forEach(k=>f(k).value=o[k]||'')}
-function exemplo(){preenche(EXEMPLO);montar()}
-function limpar(){preenche({});f('texto').value='';f('texto').focus()}
-async function preencherIA(){const texto=f('texto').value.trim(),b=$('b-ia');
-  if(texto.length<40){st('Escreva um pouco mais: conte o problema, o que você criou e o que melhorou.');f('texto').focus();return}
-  b.disabled=true;b.textContent='Preenchendo...';st('A IA está lendo sua explicação...');
-  try{const r=await fetch('/api/preencher',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({texto})});
-    const j=await r.json().catch(()=>({erro:'resposta inválida ('+r.status+')'}));if(!r.ok||j.erro)throw new Error(j.erro||('erro '+r.status));
-    preenche(j);if(montar())st('Campos preenchidos pela IA ✔ Confira cada um, ajuste o que precisar e clique em Montar o vídeo de novo.')}
-  catch(e){st('Não deu para preencher: '+e.message)}
-  finally{b.disabled=false;b.textContent='Preencher o roteiro com IA'}}
+let ET=[{a:'',b:''},{a:'',b:''},{a:'',b:''}],WI=0;
+const PASSOS=[
+ {q:'Qual era o problema de antes?',h:'Um título curto, que aparece grande na tela.',c:[{id:'dor',ph:'ninguém avisa'}],obr:['dor']},
+ {q:'O que acontecia, em uma ou duas frases?',h:'A voz vai falar isso. Escreva como você contaria para um colega.',c:[{id:'dor2',area:1,ph:'Quando uma automação quebra, ninguém avisa. A gente descobre pelo estrago.'}],obr:['dor2']},
+ {q:'O que foi criado? Dê um nome.',h:'O nome da automação, painel ou rotina.',c:[{id:'sol',ph:'Vigia de saúde do n8n'}],obr:['sol']},
+ {q:'O que isso faz, em uma frase?',h:'Dica: para destacar um trecho, ponha entre chaves. Ex.: a cada {10 minutos}.',c:[{id:'sol2',area:1,ph:'Olha o n8n a cada {10 minutos} e avisa no Slack.'}]},
+ {et:0},{et:1},{et:2},
+ {q:'Tem um número que prova o resultado?',h:'Opcional. Se não tiver, clique em Pular.',c:[{id:'num',lb:'Número',ph:'55 minutos'},{id:'num2',lb:'O que ele quer dizer',ph:'de n8n fora do ar que o vigia pegou'}],opc:1},
+ {q:'Como o vídeo termina?',h:'Opcional. Uma frase final curta e o que a voz diz no fim (dica: “Antes… Agora…”).',c:[{id:'fim',lb:'Frase final (aparece na tela)',ph:'Só o que mudou vira alerta.'},{id:'fim2',lb:'O que a voz diz',area:1,ph:'Antes, o alerta se perdia no meio do barulho. Agora só chega o que mudou.'}],opc:1},
+ {q:'Quer dar nome ao vídeo?',h:'Opcional. É o nome do arquivo que baixa. Se deixar vazio, usamos o nome da solução.',c:[{id:'nome',lb:'Nome do vídeo',ph:'Vigia de saúde do n8n'},{id:'tag',lb:'Card do Jira',ph:'GWT-4409'}],opc:1}
+];
+const esc=x=>(x||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+function sincEt(){f('passos').value=ET.filter(e=>e.a.trim()).map(e=>e.a.trim()+(e.b.trim()?' - '+e.b.trim():'')).join('\n')}
+function etDeCampo(){ET=f('passos').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,5).map(x=>{const p=x.split(/\s+[-–|]\s+/);return{a:p[0].trim(),b:p.slice(1).join(' ').trim()}});while(ET.length<3)ET.push({a:'',b:''})}
+function passoWz(){
+  const P=PASSOS[WI],n=PASSOS.length;let h=`<h3>Passo 1 · Conte o processo <small>pergunta ${WI+1} de ${n}</small></h3><div class="barra"><i style="width:${(WI+1)/n*100}%"></i></div>`;
+  if(P.et!=null){const i=P.et,e=ET[i];
+    h+=`<label class="q">Como funciona: etapa ${i+1}${i<3?'':' (opcional)'}</label><p class="dica">${i==0?'Conte o que acontece primeiro. Cada etapa vira um bloco na tela. Você precisa de pelo menos 3.':'O que acontece depois?'}</p>
+    <label for="w-ea">Nome da etapa (curto)</label><input id="w-ea" value="${esc(e.a)}" placeholder="${['Lê o estado','Consulta o n8n','Avisa no Slack','',''][i]}" oninput="ET[${i}].a=this.value;sincEt()">
+    <label for="w-eb">Explique em poucas palavras <small>(opcional)</small></label><input id="w-eb" value="${esc(e.b)}" placeholder="${['memória do vigia','erros e fila','só o que mudou','',''][i]}" oninput="ET[${i}].b=this.value;sincEt()">`}
+  else{h+=`<label class="q">${P.q}</label><p class="dica">${P.h}</p>`;P.c.forEach(c=>{const v=esc(f(c.id).value);h+=(c.lb?`<label for="w-${c.id}">${c.lb}</label>`:'')+(c.area?`<textarea id="w-${c.id}" placeholder="${esc(c.ph)}" oninput="f('${c.id}').value=this.value">${v}</textarea>`:`<input id="w-${c.id}" value="${v}" placeholder="${esc(c.ph)}" oninput="f('${c.id}').value=this.value">`)})}
+  const ult=WI==n-1,maisEt=P.et!=null&&P.et>=2&&ET.length<5&&PASSOS.filter(x=>x.et!=null).length<5;
+  h+=`<div class="r">${WI?'<button onclick="wzVolta()">← Voltar</button>':''}${P.opc?'<button onclick="wzProx(1)">Pular</button>':''}${maisEt?'<button onclick="wzMaisEtapa()">+ Outra etapa</button>':''}<button class="g" onclick="wzProx()">${ult?'Montar o vídeo ✔':'Próxima →'}</button></div>`;
+  $('wz').innerHTML=h;const el=$('wz').querySelector('input,textarea');if(el&&!el.value)el.focus()}
+function wzMaisEtapa(){const k=PASSOS.map(x=>x.et).filter(x=>x!=null).length;if(k>=5)return;ET.push({a:'',b:''});PASSOS.splice(WI+1,0,{et:k});WI++;passoWz()}
+function wzVolta(){if(WI>0){WI--;passoWz()}}
+function wzProx(pular){const P=PASSOS[WI];
+  if(!pular){
+    if(P.obr){const m=P.obr.find(k=>!f(k).value.trim());if(m){st('Preencha esta pergunta para seguir.');$('w-'+m).focus();return}}
+    if(P.et!=null&&P.et<3&&!ET[P.et].a.trim()){st('Dê um nome para a etapa. Você precisa de pelo menos 3 etapas.');$('w-ea').focus();return}}
+  st('');
+  if(WI<PASSOS.length-1){WI++;passoWz();return}
+  sincEt();if(montar()){$('wz').hidden=true;$('rev').scrollIntoView({behavior:'smooth',block:'start'})}}
+function voltarPerguntas(){$('wz').hidden=false;WI=0;passoWz();$('wz').scrollIntoView({behavior:'smooth',block:'start'})}
+function exemplo(){preenche(EXEMPLO);etDeCampo();montar();$('wz').hidden=true}
+function limpar(){preenche({});ET=[{a:'',b:''},{a:'',b:''},{a:'',b:''}];PASSOS.splice(0,PASSOS.length,...PASSOS.filter(x=>x.et==null||x.et<3));let k=0;PASSOS.forEach(x=>{if(x.et!=null)x.et=k++});$('rev').hidden=true;$('wz').hidden=false;WI=0;passoWz();st('')}
 function modelo(){$('ta').value=MODELO;atualiza()}
 function atualiza(){SEED=Math.floor(Math.random()*1e9);au=[];if(parse($('ta').value).sc.length)mostrar();else nada()}
 function montar(){
@@ -619,7 +644,7 @@ function montar(){
     L.push('fala: Funciona assim. '+passos.map(p=>ponto(semChave(p.a)+(p.b?': '+semChave(p.b):''))).join(' '))}
   if(v.num){const n=/\{/.test(v.num)?v.num:v.num.replace(/(\d[\d.,]*)/,'{$1}');L.push('','# 4. A prova','[numero]','titulo: '+n);if(v.num2)L.push('sub: '+v.num2);L.push('cor: verde','fala: '+ponto(semChave(v.num)+(v.num2?' '+semChave(v.num2):'')))}
   if(v.fim){L.push('','# 5. Fechamento','[citacao]','titulo: '+v.fim.replace(/[.]$/,''),'fala: '+ponto(semChave(v.fim2||v.fim)))}
-  $('ta').value=L.join('\n')+'\n';atualiza();st('Roteiro montado ✔ Agora é o Passo 3: clique em “1. Gerar narração” e depois em “2. ● Gravar vídeo”.');return true}
-$('ta').hidden=true;
+  $('ta').value=L.join('\n')+'\n';atualiza();$('rev').hidden=false;st('Roteiro montado ✔ Agora é o Passo 3: clique em “1. Gerar narração” e depois em “2. ● Gravar vídeo”.');return true}
+$('ta').hidden=true;passoWz();
 </script>
 </body></html>
