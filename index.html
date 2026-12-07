@@ -6,42 +6,83 @@
 @font-face{font-family:'Museo Sans Rounded';src:url(fontes/museosansrounded-900.otf) format('opentype');font-weight:900;font-display:block}
 @font-face{font-family:'Museo Sans Rounded';src:url(fontes/museosansrounded-1000.otf) format('opentype');font-weight:1000;font-display:block}
 *{box-sizing:border-box;margin:0}
-body{background:#0d0618;color:#efe8f7;font:14px 'Museo Sans Rounded',system-ui,sans-serif;display:flex;height:100vh;overflow:hidden}
-
-/* ===== painel da esquerda ===== */
-#ui{width:400px;flex:none;padding:16px;display:flex;flex-direction:column;gap:8px;overflow-y:auto;background:#170b26;border-right:1px solid #2c1a45}
-#ui h2{font-size:16px;font-weight:900;display:flex;align-items:center;gap:8px}
-textarea{background:#0f0719;border:1px solid #33204f;color:#efe8f7;border-radius:10px;padding:10px;width:100%;flex:1;font:12.5px/1.45 Consolas,monospace;resize:none;min-height:200px}
-.r{display:flex;gap:6px}
-button{background:#2a1846;border:1px solid #42296b;color:#fff;border-radius:10px;padding:10px;font:inherit;font-weight:700;cursor:pointer;flex:1}
-button:hover{filter:brightness(1.15)}button:disabled{opacity:.45;cursor:default;filter:none}button.g{background:#a543fa;border-color:#b968ff}button.rd{background:#e0484d;border-color:#ff6b70}
-#st{color:#ffb600;min-height:18px;line-height:1.4}
-#ui>button,#ui>.r,#ui>#st{flex:none}
-/* ===== modo simples ===== */
-.abas{display:flex;gap:4px;background:#0f0719;border:1px solid #33204f;border-radius:10px;padding:3px;flex:none}
-.abas button{flex:1;padding:7px;border:0;background:transparent;font-size:13px}
-.abas button.on{background:#a543fa}
-#simples{flex:none;display:flex;flex-direction:column;gap:12px}
-#simples[hidden],#ta[hidden],#dicas[hidden]{display:none}
-.passo{background:#1f1033;border:1px solid #33204f;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px}
-.passo h3{font-size:13px;font-weight:900;color:#ffb600;display:flex;gap:6px;align-items:baseline}
-.passo h3 small{color:#a99cc0;font-weight:500;font-size:11.5px}
-.passo label{font-size:11.5px;color:#cdbfe0;font-weight:700}
-.passo input,.passo textarea{background:#0f0719;border:1px solid #33204f;color:#efe8f7;border-radius:8px;padding:7px 8px;font:13px/1.4 'Museo Sans Rounded',system-ui,sans-serif;width:100%;min-height:0;flex:none;resize:vertical}
-.passo textarea{min-height:64px}
-.passo input:focus,.passo textarea:focus{outline:2px solid #a543fa;outline-offset:0}
-.passo select{background:#0f0719;border:1px solid #33204f;color:#efe8f7;border-radius:8px;padding:7px 8px;font:13px/1.4 'Museo Sans Rounded',system-ui,sans-serif;width:100%}
-.passo select:focus{outline:2px solid #a543fa;outline-offset:0}
-.barra{height:5px;background:#33204f;border-radius:3px;overflow:hidden;flex:none}.barra i{display:block;height:100%;background:#a543fa;transition:width .25s}.passo label.q{font-size:16px;color:#fff;font-weight:900;line-height:1.25}.passo .dica{font-size:12px;color:#a99cc0;margin:0}
-.etapa{font-size:14px;font-weight:900;color:#fff;margin-top:4px;flex:none}
-.dica{flex:none;font-size:11.5px;color:#a99cc0;line-height:1.4}
-.dica b{color:#ffb600;font-weight:700}
-.linha2{display:flex;gap:6px}.linha2>*{flex:1;min-width:0}
-.passo.ia{border-color:#a543fa;background:#24103d}.passo.ia textarea{min-height:110px}
-#b-ia:disabled{opacity:.6;cursor:wait}
-#dicas{font-size:11.5px;color:#a99cc0;line-height:1.45;flex:none}
-#dicas code{color:#ffb600;font-family:Consolas,monospace}
-#wrap{flex:1;position:relative;background:#000;overflow:hidden}
+/* ===== interface: camada dashboard do design system CW (tema claro) ===== */
+:root{--f:#F7F5F9;--s:#fff;--b:#EDE9F0;--b2:#DCD5E1;--t:#33303A;--t2:#6B6675;--t3:#8E8299;--r:#A543FA;--r6:#8B2FD4;--rf:#F4EDF7;--rx:#59327A;--coral:#FF5959;--pos:#1FA97A;--sh:0 1px 2px rgba(51,48,58,.06),0 8px 24px rgba(89,50,122,.08)}
+body{background:var(--f);color:var(--t);font:15px/1.45 'Museo Sans Rounded',system-ui,sans-serif;display:flex;flex-direction:column;height:100vh;overflow:hidden}
+[hidden]{display:none!important}
+button{font:inherit;font-weight:700;cursor:pointer;border-radius:10px;padding:11px 18px;border:1px solid var(--b2);background:var(--s);color:var(--t);transition:background .15s,border-color .15s,box-shadow .15s}
+button:hover{border-color:var(--r);color:var(--r6)}
+button:disabled{opacity:.45;cursor:default}button:disabled:hover{border-color:var(--b2);color:var(--t)}
+button.g{background:var(--r);border-color:var(--r);color:#fff}button.g:hover{background:var(--r6);border-color:var(--r6);color:#fff}
+button.rd{background:var(--coral);border-color:var(--coral);color:#fff}button.rd:hover{filter:brightness(.93);color:#fff;border-color:var(--coral)}
+button.fantasma{border-color:transparent;background:transparent;color:var(--t2)}button.fantasma:hover{background:var(--rf);color:var(--r6);border-color:transparent}
+/* topo */
+#topo{flex:none;height:64px;background:var(--s);border-bottom:1px solid var(--b);display:flex;align-items:center;gap:14px;padding:0 24px}
+#topo .marca{display:flex;align-items:center;gap:10px;font-weight:900;font-size:16px;color:var(--rx);min-width:240px}
+#topo img{height:34px}
+#passos{flex:1;display:flex;justify-content:center;gap:6px}
+#passos button{border:0;background:transparent;display:flex;align-items:center;gap:10px;padding:8px 14px;color:var(--t3);font-weight:700}
+#passos button i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;border:2px solid var(--b2);color:var(--t3)}
+#passos button.on{color:var(--rx)}#passos button.on i{background:var(--r);border-color:var(--r);color:#fff}
+#passos button.ok i{background:var(--rf);border-color:var(--r);color:var(--r)}
+#passos .seta{align-self:center;width:40px;height:2px;background:var(--b2)}
+#topo .dir{min-width:240px;display:flex;justify-content:flex-end;gap:6px}
+/* vistas */
+main{flex:1;min-height:0;position:relative}
+.vista{position:absolute;inset:0;overflow-y:auto;padding:32px 24px 90px}
+/* etapa 1: perguntas */
+#v1{display:flex;gap:28px;justify-content:center;align-items:flex-start}
+#indice{width:240px;flex:none;background:var(--s);border:1px solid var(--b);border-radius:14px;padding:10px;box-shadow:var(--sh);position:sticky;top:0}
+#indice h4{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--t3);padding:8px 10px 6px}
+#indice button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;padding:9px 10px;text-align:left;color:var(--t2);font-weight:700;font-size:14px}
+#indice button i{font-style:normal;flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--b2);display:grid;place-items:center;font-size:12px;color:#fff}
+#indice button small{margin-left:auto;font-size:11px;color:var(--t3);font-weight:500}
+#indice button.ok i{background:var(--pos);border-color:var(--pos)}
+#indice button.on{background:var(--rf);color:var(--rx)}#indice button.on i{border-color:var(--r)}
+#indice button:hover{background:var(--rf)}
+#wz{width:640px;max-width:100%;background:var(--s);border:1px solid var(--b);border-radius:16px;padding:32px 36px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:12px}
+.wz-topo{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--t3);font-weight:700}
+.wz-topo b{color:var(--r);font-weight:900;letter-spacing:.04em;text-transform:uppercase;font-size:12px}
+.barra{height:6px;background:var(--b);border-radius:3px;overflow:hidden;margin-bottom:12px}.barra i{display:block;height:100%;background:var(--r);border-radius:3px;transition:width .3s}
+#wz h1{font-size:28px;line-height:1.2;font-weight:900;color:var(--rx)}
+#wz .ajuda{color:var(--t2);font-size:15px;margin-top:-4px}
+#wz label{font-size:13px;font-weight:700;color:var(--t2);margin-top:6px}
+#wz label small{font-weight:500;color:var(--t3)}
+#wz input,#wz textarea,.cartao input,.cartao textarea{width:100%;background:var(--s);border:1.5px solid var(--b2);border-radius:10px;padding:13px 14px;font:16px/1.45 'Museo Sans Rounded',system-ui,sans-serif;color:var(--t);resize:vertical}
+#wz textarea{min-height:104px}
+#wz input:focus,#wz textarea:focus,.cartao input:focus,.cartao textarea:focus{outline:0;border-color:var(--r);box-shadow:0 0 0 4px rgba(165,67,250,.14)}
+::placeholder{color:#B9AFC2}
+.wz-acoes{display:flex;align-items:center;gap:8px;margin-top:14px}
+.wz-acoes .esp{flex:1}
+.tecla{font-size:12px;color:var(--t3)}.tecla kbd{font:inherit;font-weight:700;border:1px solid var(--b2);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:var(--f)}
+/* etapa 2: revisão */
+.cab{max-width:1080px;margin:0 auto 20px;display:flex;align-items:flex-end;gap:16px}
+.cab h1{font-size:26px;font-weight:900;color:var(--rx)}
+.cab p{color:var(--t2)}
+.cab .esp{flex:1}
+#rev{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.cartao{background:var(--s);border:1px solid var(--b);border-radius:14px;padding:18px 20px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:6px}
+.cartao h3{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:900;color:var(--rx);margin-bottom:4px}
+.cartao h3 .n{width:26px;height:26px;border-radius:8px;background:var(--rf);color:var(--r);display:grid;place-items:center;font-size:13px}
+.cartao h3 small{margin-left:auto;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--f);color:var(--t3)}
+.cartao h3 small.obr{background:#FFE9E9;color:#c93a3a}
+.cartao label{font-size:12.5px;font-weight:700;color:var(--t2);margin-top:4px}
+.cartao input,.cartao textarea{font-size:14.5px;padding:10px 12px}
+.cartao textarea{min-height:76px}
+.cartao.largo{grid-column:1/-1}#f-passos{min-height:132px}
+.linha2{display:flex;gap:10px}.linha2>*{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+/* etapa 3: vídeo */
+#v3{display:flex;flex-direction:column;align-items:center;gap:18px}
+#wrap{position:relative;background:#000;overflow:hidden;width:min(100%,calc((100vh - 290px)*16/9));aspect-ratio:16/9;border-radius:14px;box-shadow:0 20px 50px -20px rgba(89,50,122,.5);flex:none}
+#wrap:fullscreen{border-radius:0;width:100%;height:100%}
+.controles{width:min(100%,calc((100vh - 290px)*16/9));min-width:640px;background:var(--s);border:1px solid var(--b);border-radius:14px;padding:14px 16px;box-shadow:var(--sh);display:flex;align-items:center;gap:10px}
+.controles .grupo{display:flex;gap:8px;align-items:center}
+.controles .esp{flex:1}
+.controles .passo-n{font-size:11px;font-weight:900;color:var(--t3);letter-spacing:.06em;text-transform:uppercase;margin-right:2px}
+/* aviso */
+#st{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);max-width:min(720px,92vw);background:var(--rx);color:#fff;padding:12px 18px;border-radius:12px;box-shadow:0 12px 30px -10px rgba(51,48,58,.45);font-weight:700;font-size:14px;z-index:50;line-height:1.4}
+#st:empty{display:none}#st a{color:#FFB500}
+#ta{display:none}
 
 /* ===== palco 1920x1080 ===== */
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;overflow:hidden;font-family:'Museo Sans Rounded',system-ui,sans-serif;color:var(--tx);
@@ -207,72 +248,58 @@ h2.t{font-size:78px;font-weight:900;letter-spacing:-.015em;line-height:1.06;marg
 .cols p{font-size:40px;font-weight:500;line-height:1.3}
 .cols.cc{gap:40px}.cols.cc>div{padding:56px 52px;border-top:10px solid var(--c)}
 </style></head><body>
-<div id="ui">
-<h2><img id="lg" style="height:36px">Vídeo a partir do roteiro</h2>
-<p class="dica">Só 3 passos: <b>conte o processo</b>, <b>confira o roteiro</b> e <b>grave o vídeo</b>.</p>
-<div id="simples">
-  <div class="passo ia" id="wz"></div>
-  <div class="r"><button onclick="exemplo()">Ver um exemplo pronto</button><button onclick="limpar()">Começar de novo</button></div>
-  <div id="rev" hidden>
-  <h3 class="etapa">Passo 2 · Confira o roteiro</h3>
-  <p class="dica">Corrija o que quiser. Se mudar algo, clique em <b>Montar o vídeo na tela</b> de novo.</p>
-  <div class="passo">
-    <h3>Identificação <small>opcional</small></h3>
-    <div class="linha2">
-      <div><label for="f-nome">Nome do vídeo</label><input id="f-nome" placeholder="Vigia de saúde do n8n"></div>
-      <div><label for="f-tag">Card do Jira</label><input id="f-tag" placeholder="GWT-4409"></div>
-    </div>
+<header id="topo">
+  <div class="marca"><img id="lg" alt="">Gerador de vídeo</div>
+  <nav id="passos">
+    <button data-v="1" onclick="irPara(1)"><i>1</i>Roteiro</button><span class="seta"></span>
+    <button data-v="2" onclick="irPara(2)"><i>2</i>Revisão</button><span class="seta"></span>
+    <button data-v="3" onclick="irPara(3)"><i>3</i>Vídeo</button>
+  </nav>
+  <div class="dir"><button class="fantasma" onclick="exemplo()">Ver exemplo</button><button class="fantasma" onclick="limpar()">Novo vídeo</button></div>
+</header>
+<main>
+<section class="vista" id="v1">
+  <aside id="indice"></aside>
+  <div id="wz"></div>
+</section>
+<section class="vista" id="v2" hidden>
+  <div class="cab"><div><h1>Confira o roteiro</h1><p>Cada bloco vira uma cena do vídeo. Ajuste o que quiser antes de gerar.</p></div><span class="esp"></span>
+    <button onclick="voltarPerguntas()">← Voltar às perguntas</button><button class="g" onclick="verVideo()">Ver o vídeo →</button></div>
+  <div id="rev">
+    <div class="cartao"><h3><span class="n">1</span>A dor <small class="obr">obrigatório</small></h3>
+      <label for="f-dor">Título curto (aparece grande na tela)</label><input id="f-dor" placeholder="ninguém avisa">
+      <label for="f-dor2">O que acontecia (a voz fala isso)</label><textarea id="f-dor2" placeholder="Quando uma automação quebra, ninguém avisa. A gente descobre pelo estrago."></textarea></div>
+    <div class="cartao"><h3><span class="n">2</span>A solução <small class="obr">obrigatório</small></h3>
+      <label for="f-sol">Nome</label><input id="f-sol" placeholder="Vigia de saúde do n8n">
+      <label for="f-sol2">O que ela faz, em uma frase</label><textarea id="f-sol2" placeholder="Olha o n8n a cada {10 minutos} e avisa no Slack."></textarea></div>
+    <div class="cartao largo"><h3><span class="n">3</span>Como funciona <small class="obr">3 a 5 etapas</small></h3>
+      <label for="f-passos">Uma etapa por linha, na ordem. Depois de um traço (-), a explicação curta.</label><textarea id="f-passos" placeholder="Lê o estado - memória do vigia&#10;Consulta o n8n - erros e fila&#10;Avisa no Slack - só o que mudou"></textarea></div>
+    <div class="cartao"><h3><span class="n">4</span>Número que prova <small>opcional</small></h3>
+      <div class="linha2"><div style="flex:.6"><label for="f-num">Número</label><input id="f-num" placeholder="55 minutos"></div>
+      <div><label for="f-num2">O que ele quer dizer</label><input id="f-num2" placeholder="de n8n fora do ar que o vigia pegou"></div></div></div>
+    <div class="cartao"><h3><span class="n">5</span>Fechamento <small>opcional</small></h3>
+      <label for="f-fim">Frase final (aparece na tela)</label><input id="f-fim" placeholder="Só o que mudou vira alerta.">
+      <label for="f-fim2">O que a voz diz no fim</label><textarea id="f-fim2" placeholder="Antes, o alerta se perdia no meio do barulho. Agora só chega o que mudou."></textarea></div>
+    <div class="cartao largo"><h3><span class="n">✎</span>Identificação <small>opcional</small></h3>
+      <div class="linha2"><div><label for="f-nome">Nome do vídeo (nome do arquivo)</label><input id="f-nome" placeholder="Vigia de saúde do n8n"></div>
+      <div><label for="f-tag">Card do Jira</label><input id="f-tag" placeholder="GWT-4409"></div></div></div>
   </div>
-  <div class="passo">
-    <h3>A dor <small>o problema de antes · obrigatório</small></h3>
-    <label for="f-dor">Título curto (aparece grande na tela)</label>
-    <input id="f-dor" placeholder="ninguém avisa">
-    <label for="f-dor2">O que acontecia, em uma ou duas frases (a voz fala isso)</label>
-    <textarea id="f-dor2" placeholder="Quando uma automação quebra, ninguém avisa. A gente descobre pelo estrago."></textarea>
-  </div>
-  <div class="passo">
-    <h3>A solução <small>o que foi criado · obrigatório</small></h3>
-    <label for="f-sol">Nome</label>
-    <input id="f-sol" placeholder="Vigia de saúde do n8n">
-    <label for="f-sol2">O que ela faz, em uma frase</label>
-    <textarea id="f-sol2" placeholder="Olha o n8n a cada {10 minutos} e avisa no Slack."></textarea>
-  </div>
-  <div class="passo">
-    <h3>Como funciona <small>de 3 a 5 etapas · obrigatório</small></h3>
-    <label for="f-passos">Uma etapa por linha, na ordem. Depois de um traço (-), explique a etapa.</label>
-    <textarea id="f-passos" placeholder="Lê o estado - memória do vigia&#10;Consulta o n8n - erros e fila&#10;Avisa no Slack - só o que mudou"></textarea>
-  </div>
-  <div class="passo">
-    <h3>Um número que prova <small>opcional</small></h3>
-    <div class="linha2">
-      <div style="flex:.6"><label for="f-num">Número</label><input id="f-num" placeholder="55 minutos"></div>
-      <div><label for="f-num2">O que esse número quer dizer</label><input id="f-num2" placeholder="de n8n fora do ar que o vigia pegou"></div>
-    </div>
-  </div>
-  <div class="passo">
-    <h3>Fechamento <small>opcional</small></h3>
-    <label for="f-fim">Frase final (aparece na tela)</label>
-    <input id="f-fim" placeholder="Só o que mudou vira alerta.">
-    <label for="f-fim2">O que a voz diz no fim <small>dica: "Antes… Agora…"</small></label>
-    <textarea id="f-fim2" placeholder="Antes, o alerta se perdia no meio do barulho. Agora só chega o que mudou."></textarea>
-  </div>
-  <button class="g" onclick="montar()">Montar o vídeo na tela</button>
-  <button onclick="voltarPerguntas()">← Voltar às perguntas</button>
-  <p class="dica">Depois de montar, siga para o <b>Passo 3</b> logo abaixo.</p>
-  </div>
-</div>
-<textarea id="ta" spellcheck="false" placeholder="Escreva aqui as cenas do vídeo: nome:, tag: e cada cena começando com [tipo]."></textarea>
-<h3 class="etapa">Passo 3 · Gere a voz e grave</h3>
-<p class="dica">Primeiro <b>gere a narração</b> (leva alguns segundos). Depois <b>grave</b>: o vídeo baixa sozinho quando terminar.</p>
-<div class="r"><button onclick="prep()">1. Gerar narração</button><button onclick="play()">Ouvir prévia</button><button id="b-pausa" onclick="pausar()" disabled title="Pausar ou continuar a prévia (barra de espaço)">⏸ Pausar</button></div>
-<button class="rd" onclick="gravar()">2. ● Gravar vídeo</button>
-<div id="st"></div>
-</div>
+</section>
+<section class="vista" id="v3" hidden>
 <div id="wrap"><div id="stage" data-t="profundo">
 <div class="bl bl1"></div><div class="bl bl2"></div><div class="bl bl3"></div><div class="bl bl4"></div>
 <div class="ring"></div><div class="dots d1"></div><div class="dots d2"></div><div class="vig"></div>
 <div class="hd" id="hd"></div><div id="sc"></div><div id="pg"></div><div id="wp"><span class="lgm"></span></div>
 </div></div>
+  <div class="controles">
+    <button class="fantasma" onclick="irPara(2)">← Editar</button><span class="esp"></span>
+    <div class="grupo"><span class="passo-n">Passo 1</span><button onclick="prep()">1. Gerar narração</button><button onclick="play()">Ouvir prévia</button><button id="b-pausa" onclick="pausar()" disabled title="Pausar ou continuar a prévia (barra de espaço)">⏸ Pausar</button></div>
+    <div class="grupo"><span class="passo-n">Passo 2</span><button class="rd" onclick="gravar()">2. ● Gravar vídeo</button></div>
+  </div>
+</section>
+</main>
+<div id="st"></div>
+<textarea id="ta" spellcheck="false" hidden></textarea>
 <script>
 const $=id=>document.getElementById(id),sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const C={vermelho:'var(--vermelho)',amarelo:'var(--amarelo)',verde:'var(--verde)',azul:'var(--azul)',roxo:'var(--roxo)'};
@@ -414,7 +441,7 @@ function contar(e){const sp=e.querySelector('span'),alvo=+e.dataset.n;if(!sp||!i
 const f=now=>{const k=Math.min(1,(now-t0)/1400);sp.textContent=(alvo*(1-Math.pow(1-k,3))).toLocaleString('pt-BR',{minimumFractionDigits:dec,maximumFractionDigits:dec});if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 
 const nada=()=>st('Ainda não tem cenas: escreva o roteiro no quadro, com cada cena começando com [tipo].');
-let espera;$('ta').addEventListener('input',()=>{clearTimeout(espera);espera=setTimeout(()=>{SEED=Math.floor(Math.random()*1e9);au=[];if(parse($('ta').value).sc.length)mostrar()},700)});
+let espera;$('ta').addEventListener('input',()=>{irPara(3,true);clearTimeout(espera);espera=setTimeout(()=>{SEED=Math.floor(Math.random()*1e9);au=[];if(parse($('ta').value).sc.length)mostrar()},700)});
 const cache={};let au=[],stop=false;
 function fit(){const w=$('wrap'),s=Math.min(w.clientWidth/1920,w.clientHeight/1080);$('stage').style.transform=`translate(-50%,-50%) scale(${s})`}
 addEventListener('resize',fit);document.addEventListener('fullscreenchange',fit);fit();
@@ -589,42 +616,64 @@ const ponto=s=>{s=(s||'').trim();return s&&!/[.!?…]$/.test(s)?s+'.':s};
 const semChave=s=>(s||'').replace(/[{}]/g,'');
 const umaLinha=s=>(s||'').replace(/\s*\n+\s*/g,' ').trim();
 function preenche(o){CAMPOS.forEach(k=>f(k).value=o[k]||'')}
-let ET=[{a:'',b:''},{a:'',b:''},{a:'',b:''}],WI=0;
+let ET=[{a:'',b:''},{a:'',b:''},{a:'',b:''}],WI=0,VISTA=1;
+const GRUPOS=['O problema','A solução','Como funciona','Número que prova','Fechamento','Nome do vídeo'];
 const PASSOS=[
- {q:'Qual era o problema de antes?',h:'Um título curto, que aparece grande na tela.',c:[{id:'dor',ph:'ninguém avisa'}],obr:['dor']},
- {q:'O que acontecia, em uma ou duas frases?',h:'A voz vai falar isso. Escreva como você contaria para um colega.',c:[{id:'dor2',area:1,ph:'Quando uma automação quebra, ninguém avisa. A gente descobre pelo estrago.'}],obr:['dor2']},
- {q:'O que foi criado? Dê um nome.',h:'O nome da automação, painel ou rotina.',c:[{id:'sol',ph:'Vigia de saúde do n8n'}],obr:['sol']},
- {q:'O que isso faz, em uma frase?',h:'Dica: para destacar um trecho, ponha entre chaves. Ex.: a cada {10 minutos}.',c:[{id:'sol2',area:1,ph:'Olha o n8n a cada {10 minutos} e avisa no Slack.'}]},
- {et:0},{et:1},{et:2},
- {q:'Tem um número que prova o resultado?',h:'Opcional. Se não tiver, clique em Pular.',c:[{id:'num',lb:'Número',ph:'55 minutos'},{id:'num2',lb:'O que ele quer dizer',ph:'de n8n fora do ar que o vigia pegou'}],opc:1},
- {q:'Como o vídeo termina?',h:'Opcional. Uma frase final curta e o que a voz diz no fim (dica: “Antes… Agora…”).',c:[{id:'fim',lb:'Frase final (aparece na tela)',ph:'Só o que mudou vira alerta.'},{id:'fim2',lb:'O que a voz diz',area:1,ph:'Antes, o alerta se perdia no meio do barulho. Agora só chega o que mudou.'}],opc:1},
- {q:'Quer dar nome ao vídeo?',h:'Opcional. É o nome do arquivo que baixa. Se deixar vazio, usamos o nome da solução.',c:[{id:'nome',lb:'Nome do vídeo',ph:'Vigia de saúde do n8n'},{id:'tag',lb:'Card do Jira',ph:'GWT-4409'}],opc:1}
+ {g:0,q:'Qual era o problema antes?',h:'Escreva só o título, curto. Ele aparece grande na primeira cena.',c:[{id:'dor',ph:'ninguém avisa'}],obr:['dor']},
+ {g:0,q:'O que acontecia na prática?',h:'Uma ou duas frases, como você contaria para um colega. A voz lê este texto.',c:[{id:'dor2',area:1,ph:'Quando uma automação quebra, ninguém avisa. A gente descobre pelo estrago.'}],obr:['dor2']},
+ {g:1,q:'O que foi criado para resolver?',h:'O nome da automação, do painel ou da rotina.',c:[{id:'sol',ph:'Vigia de saúde do n8n'}],obr:['sol']},
+ {g:1,q:'O que isso faz, em uma frase?',h:'Para destacar um trecho na tela, coloque entre chaves: a cada {10 minutos}.',c:[{id:'sol2',area:1,ph:'Olha o n8n a cada {10 minutos} e avisa no Slack.'}]},
+ {g:2,et:0},{g:2,et:1},{g:2,et:2},
+ {g:3,q:'Tem um número que prova o resultado?',h:'Opcional. Um número real com o que ele significa. Se não tiver, pule.',c:[{id:'num',lb:'Número',ph:'55 minutos'},{id:'num2',lb:'O que ele quer dizer',ph:'de n8n fora do ar que o vigia pegou'}],opc:1},
+ {g:4,q:'Como o vídeo termina?',h:'Opcional. Uma frase curta para a tela e o que a voz diz no fim. Funciona bem no formato “Antes… Agora…”.',c:[{id:'fim',lb:'Frase final (aparece na tela)',ph:'Só o que mudou vira alerta.'},{id:'fim2',lb:'O que a voz diz',area:1,ph:'Antes, o alerta se perdia no meio do barulho. Agora só chega o que mudou.'}],opc:1},
+ {g:5,q:'Qual o nome do vídeo?',h:'Opcional. Vira o nome do arquivo. Se deixar vazio, usamos o nome da solução.',c:[{id:'nome',lb:'Nome do vídeo',ph:'Vigia de saúde do n8n'},{id:'tag',lb:'Card do Jira',ph:'GWT-4409'}],opc:1}
 ];
+const EXE=[['Lê o estado','memória do vigia'],['Consulta o n8n','erros e fila'],['Avisa no Slack','só o que mudou'],['Guarda o histórico','para comparar depois'],['Resume no fim do dia','um placar só']];
 const esc=x=>(x||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const cheio=k=>!!f(k).value.trim();
 function sincEt(){f('passos').value=ET.filter(e=>e.a.trim()).map(e=>e.a.trim()+(e.b.trim()?' - '+e.b.trim():'')).join('\n')}
-function etDeCampo(){ET=f('passos').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,5).map(x=>{const p=x.split(/\s+[-–|]\s+/);return{a:p[0].trim(),b:p.slice(1).join(' ').trim()}});while(ET.length<3)ET.push({a:'',b:''})}
+function etDeCampo(){ET=f('passos').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,5).map(x=>{const p=x.split(/\s+[-–|]\s+/);return{a:p[0].trim(),b:p.slice(1).join(' ').trim()}});while(ET.length<3)ET.push({a:'',b:''});
+  PASSOS.splice(0,PASSOS.length,...PASSOS.filter(x=>x.et==null||x.et<3));const i=PASSOS.findIndex(x=>x.et===2);for(let k=3;k<ET.length;k++)PASSOS.splice(i+k-2,0,{g:2,et:k})}
+function grupoOk(g){return g==0?cheio('dor')&&cheio('dor2'):g==1?cheio('sol'):g==2?ET.filter(e=>e.a.trim()).length>=3:g==3?cheio('num'):g==4?cheio('fim'):cheio('nome')}
+function indice(){const atual=PASSOS[WI].g;let h='<h4>Roteiro do vídeo</h4>';
+  GRUPOS.forEach((n,g)=>{const ok=grupoOk(g),opc=g>=3;h+=`<button class="${ok?'ok':''} ${g==atual?'on':''}" onclick="irGrupo(${g})"><i>${ok?'✓':''}</i>${n}${opc&&!ok?'<small>opcional</small>':''}</button>`});
+  $('indice').innerHTML=h}
+function irGrupo(g){WI=PASSOS.findIndex(x=>x.g==g);passoWz()}
 function passoWz(){
-  const P=PASSOS[WI],n=PASSOS.length;let h=`<h3>Passo 1 · Conte o processo <small>pergunta ${WI+1} de ${n}</small></h3><div class="barra"><i style="width:${(WI+1)/n*100}%"></i></div>`;
-  if(P.et!=null){const i=P.et,e=ET[i];
-    h+=`<label class="q">Como funciona: etapa ${i+1}${i<3?'':' (opcional)'}</label><p class="dica">${i==0?'Conte o que acontece primeiro. Cada etapa vira um bloco na tela. Você precisa de pelo menos 3.':'O que acontece depois?'}</p>
-    <label for="w-ea">Nome da etapa (curto)</label><input id="w-ea" value="${esc(e.a)}" placeholder="${['Lê o estado','Consulta o n8n','Avisa no Slack','',''][i]}" oninput="ET[${i}].a=this.value;sincEt()">
-    <label for="w-eb">Explique em poucas palavras <small>(opcional)</small></label><input id="w-eb" value="${esc(e.b)}" placeholder="${['memória do vigia','erros e fila','só o que mudou','',''][i]}" oninput="ET[${i}].b=this.value;sincEt()">`}
-  else{h+=`<label class="q">${P.q}</label><p class="dica">${P.h}</p>`;P.c.forEach(c=>{const v=esc(f(c.id).value);h+=(c.lb?`<label for="w-${c.id}">${c.lb}</label>`:'')+(c.area?`<textarea id="w-${c.id}" placeholder="${esc(c.ph)}" oninput="f('${c.id}').value=this.value">${v}</textarea>`:`<input id="w-${c.id}" value="${v}" placeholder="${esc(c.ph)}" oninput="f('${c.id}').value=this.value">`)})}
-  const ult=WI==n-1,maisEt=P.et!=null&&P.et>=2&&ET.length<5&&PASSOS.filter(x=>x.et!=null).length<5;
-  h+=`<div class="r">${WI?'<button onclick="wzVolta()">← Voltar</button>':''}${P.opc?'<button onclick="wzProx(1)">Pular</button>':''}${maisEt?'<button onclick="wzMaisEtapa()">+ Outra etapa</button>':''}<button class="g" onclick="wzProx()">${ult?'Montar o vídeo ✔':'Próxima →'}</button></div>`;
-  $('wz').innerHTML=h;const el=$('wz').querySelector('input,textarea');if(el&&!el.value)el.focus()}
-function wzMaisEtapa(){const k=PASSOS.map(x=>x.et).filter(x=>x!=null).length;if(k>=5)return;ET.push({a:'',b:''});PASSOS.splice(WI+1,0,{et:k});WI++;passoWz()}
+  const P=PASSOS[WI],n=PASSOS.length;
+  let h=`<div class="wz-topo"><b>${GRUPOS[P.g]}</b><span>Pergunta ${WI+1} de ${n}</span></div><div class="barra"><i style="width:${(WI+1)/n*100}%"></i></div>`;
+  if(P.et!=null){const i=P.et,e=ET[i],x=EXE[i]||['',''];
+    h+=`<h1>${i==0?'Como funciona? Qual é a primeira etapa?':'E depois, o que acontece?'}</h1><p class="ajuda">Etapa ${i+1}${i<3?' de pelo menos 3':' (opcional)'}. Cada etapa vira um bloco na cena “Como funciona”.</p>
+    <label for="w-ea">Nome da etapa</label><input id="w-ea" value="${esc(e.a)}" placeholder="${x[0]}" oninput="ET[${i}].a=this.value;sincEt();indice()">
+    <label for="w-eb">Explicação curta <small>(opcional)</small></label><input id="w-eb" value="${esc(e.b)}" placeholder="${x[1]}" oninput="ET[${i}].b=this.value;sincEt()">`}
+  else{h+=`<h1>${P.q}</h1><p class="ajuda">${P.h}</p>`;P.c.forEach(c=>{const v=esc(f(c.id).value);h+=(c.lb?`<label for="w-${c.id}">${c.lb}</label>`:'')+(c.area?`<textarea id="w-${c.id}" placeholder="${esc(c.ph)}" oninput="f('${c.id}').value=this.value;indice()">${v}</textarea>`:`<input id="w-${c.id}" value="${v}" placeholder="${esc(c.ph)}" oninput="f('${c.id}').value=this.value;indice()">`)})}
+  const ult=WI==n-1,maisEt=P.et!=null&&P.et>=2&&P.et==ET.length-1&&ET.length<5;
+  h+=`<div class="wz-acoes">${WI?'<button class="fantasma" onclick="wzVolta()">← Voltar</button>':''}<span class="esp"></span><span class="tecla">ou aperte <kbd>Enter</kbd></span>${maisEt?'<button onclick="wzMaisEtapa()">+ Outra etapa</button>':''}${P.opc?'<button onclick="wzProx(1)">Pular</button>':''}<button class="g" onclick="wzProx()">${ult?'Revisar o roteiro →':'Continuar →'}</button></div>`;
+  $('wz').innerHTML=h;indice();const el=$('wz').querySelector('input,textarea');if(el){el.focus();el.setSelectionRange(el.value.length,el.value.length)}}
+function wzMaisEtapa(){if(ET.length>=5)return;const k=ET.length;ET.push({a:'',b:''});PASSOS.splice(WI+1,0,{g:2,et:k});WI++;passoWz()}
 function wzVolta(){if(WI>0){WI--;passoWz()}}
 function wzProx(pular){const P=PASSOS[WI];
   if(!pular){
-    if(P.obr){const m=P.obr.find(k=>!f(k).value.trim());if(m){st('Preencha esta pergunta para seguir.');$('w-'+m).focus();return}}
-    if(P.et!=null&&P.et<3&&!ET[P.et].a.trim()){st('Dê um nome para a etapa. Você precisa de pelo menos 3 etapas.');$('w-ea').focus();return}}
+    if(P.obr){const m=P.obr.find(k=>!cheio(k));if(m){st('Responda esta pergunta para continuar.');$('w-'+m).focus();return}}
+    if(P.et!=null&&P.et<3&&!ET[P.et].a.trim()){st('Dê um nome para esta etapa. O vídeo precisa de pelo menos 3.');$('w-ea').focus();return}}
   st('');
   if(WI<PASSOS.length-1){WI++;passoWz();return}
-  sincEt();if(montar()){$('wz').hidden=true;$('rev').scrollIntoView({behavior:'smooth',block:'start'})}}
-function voltarPerguntas(){$('wz').hidden=false;WI=0;passoWz();$('wz').scrollIntoView({behavior:'smooth',block:'start'})}
-function exemplo(){preenche(EXEMPLO);etDeCampo();montar();$('wz').hidden=true}
-function limpar(){preenche({});ET=[{a:'',b:''},{a:'',b:''},{a:'',b:''}];PASSOS.splice(0,PASSOS.length,...PASSOS.filter(x=>x.et==null||x.et<3));let k=0;PASSOS.forEach(x=>{if(x.et!=null)x.et=k++});$('rev').hidden=true;$('wz').hidden=false;WI=0;passoWz();st('')}
+  sincEt();irPara(2)}
+$('wz').addEventListener('keydown',e=>{if(e.key=='Enter'&&(e.target.tagName=='INPUT'||e.ctrlKey||e.metaKey)){e.preventDefault();wzProx()}});
+function faltaRoteiro(){sincEtSeVazio();if(!cheio('dor'))return'Falta o problema (a dor).';if(!cheio('sol'))return'Falta a solução.';if(f('passos').value.split('\n').filter(x=>x.trim()).length<3)return'Faltam etapas em “Como funciona”: são pelo menos 3.';return''}
+function sincEtSeVazio(){if(!f('passos').value.trim())sincEt()}
+function irPara(v,silencio){
+  if(v>=2&&VISTA==1){const m=faltaRoteiro();if(m&&!silencio){st(m+' Termine as perguntas primeiro.');return}}
+  if(v==3&&!silencio){if(!montar())return}
+  if(v==2&&VISTA==1)etDeCampo();
+  if(v==1&&VISTA==2){etDeCampo();passoWz()}
+  VISTA=v;[1,2,3].forEach(k=>$('v'+k).hidden=k!=v);
+  document.querySelectorAll('#passos button').forEach(b=>{const k=+b.dataset.v;b.classList.toggle('on',k==v);b.classList.toggle('ok',k<v);b.querySelector('i').textContent=k<v?'✓':k});
+  if(v==3)requestAnimationFrame(fit);if(v!=3)stop=true;if(!silencio&&v!=3)st('')}
+function verVideo(){irPara(3)}
+function voltarPerguntas(){WI=0;irPara(1)}
+function exemplo(){preenche(EXEMPLO);etDeCampo();VISTA=2;irPara(2,true);st('Exemplo carregado. Veja como fica e clique em “Ver o vídeo →”.')}
+function limpar(){preenche({});ET=[{a:'',b:''},{a:'',b:''},{a:'',b:''}];etDeCampo();ET=[{a:'',b:''},{a:'',b:''},{a:'',b:''}];WI=0;VISTA=1;irPara(1,true);passoWz();st('')}
 function modelo(){$('ta').value=MODELO;atualiza()}
 function atualiza(){SEED=Math.floor(Math.random()*1e9);au=[];if(parse($('ta').value).sc.length)mostrar();else nada()}
 function montar(){
@@ -644,7 +693,7 @@ function montar(){
     L.push('fala: Funciona assim. '+passos.map(p=>ponto(semChave(p.a)+(p.b?': '+semChave(p.b):''))).join(' '))}
   if(v.num){const n=/\{/.test(v.num)?v.num:v.num.replace(/(\d[\d.,]*)/,'{$1}');L.push('','# 4. A prova','[numero]','titulo: '+n);if(v.num2)L.push('sub: '+v.num2);L.push('cor: verde','fala: '+ponto(semChave(v.num)+(v.num2?' '+semChave(v.num2):'')))}
   if(v.fim){L.push('','# 5. Fechamento','[citacao]','titulo: '+v.fim.replace(/[.]$/,''),'fala: '+ponto(semChave(v.fim2||v.fim)))}
-  $('ta').value=L.join('\n')+'\n';atualiza();$('rev').hidden=false;st('Roteiro montado ✔ Agora é o Passo 3: clique em “1. Gerar narração” e depois em “2. ● Gravar vídeo”.');return true}
-$('ta').hidden=true;passoWz();
+  $('ta').value=L.join('\n')+'\n';atualiza();st('Roteiro montado ✔ Agora clique em “1. Gerar narração”. Quando terminar, clique em “2. ● Gravar vídeo”.');return true}
+passoWz();irPara(1,true);
 </script>
 </body></html>
