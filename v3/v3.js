@@ -7,6 +7,21 @@
 PRON.push([/\bSEO\b/g,'ésse ê ó'],[/\bn8n\b/gi,'ene oito ene'],[/\bIA\b/g,'í á'],[/\bAPI(s?)\b/g,'a pê í$1'],[/\bLP(s?)\b/g,'éle pê$1'],
   [/\bGA4\b/g,'gê á quatro'],[/\bMeta Ads\b/g,'Meta ádis'],[/\bGoogle Ads\b/g,'Google ádis'],[/\bCAC\b/g,'cáqui'],[/\bCPMQL\b/g,'custo por ême quê éle'],[/\bROI\b/g,'rói']);
 
+
+// pausas reais da fala (mudas > 140 ms), medidas no áudio decodificado
+async function pausasDe(blob){try{const ac=new (window.AudioContext||window.webkitAudioContext)(),buf=await ac.decodeAudioData(await blob.arrayBuffer());ac.close();
+  const d=buf.getChannelData(0),sr=buf.sampleRate,jan=Math.floor(sr*.02),env=[];for(let i=0;i<d.length;i+=jan){let s=0;for(let k=i;k<Math.min(i+jan,d.length);k++)s+=d[k]*d[k];env.push(Math.sqrt(s/jan))}
+  const mx=Math.max(...env),lim=mx*.06,ps=[];let ini=-1;env.forEach((v,i)=>{if(v<lim){if(ini<0)ini=i}else{if(ini>=0&&(i-ini)*.02>.14)ps.push((ini+i)/2*.02);ini=-1}});
+  const voz0=env.findIndex(v=>v>=lim)*.02,voz1=(env.length-1-[...env].reverse().findIndex(v=>v>=lim))*.02;return{ps:ps.filter(t=>t>voz0+.2&&t<voz1-.2),voz0,voz1}}catch(e){return{ps:[],voz0:0,voz1:0}}}
+async function tts(t){if(cache[t])return cache[t];const r=await fetch('/api/narrar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:falar(t)})});
+  if(!r.ok)throw new Error('narração falhou ('+r.status+'): '+(await r.text()).slice(0,140));const blob=await r.blob(),a=new Audio(URL.createObjectURL(blob));a.preload='auto';
+  await new Promise(x=>{a.oncanplaythrough=x;a.onerror=x;a.load()});a.info=await pausasDe(blob);return cache[t]=a}
+// espera o áudio tocar de verdade (o play() pode demorar segundos para começar na gravação)
+async function tocaDeVerdade(a){try{a.currentTime=0;const p=a.play();if(p)await p.catch(()=>{})}catch(e){}
+  const t0=performance.now();while(!stop&&a.currentTime<.02&&performance.now()-t0<6000)await sleep(15)}
+
+// tema do vídeo: linha 'tema: escuro|claro|roxo' no topo do roteiro
+const aplica0=aplica;aplica=function(E,i){aplica0(E,i);const g=$('stage');g.dataset.tema=(parse($('ta').value).g.tema||'escuro').toLowerCase().trim()}
 // um visual só, sem sorteio
 function plano(seed,sc){return{seed,an:'sobe',cd:'vidro',tr:'fade',hl:'cor',dc:'nada',temas:['profundo'],alterna:false,v:sc.map(()=>'')}}
 
@@ -65,10 +80,13 @@ function trechos(t){const out=[],MAX=12;(t||'').replace(/\s+/g,' ').trim().split
   // corta primeiro em vírgula/dois-pontos; o que ainda passar do limite é dividido em partes iguais
   const blocos=[];let atual=[];fr.split(/(?<=[,;:])\s+/).forEach(p=>{const pw=p.split(' ');if(atual.length&&atual.length+pw.length>MAX){blocos.push(atual);atual=[]}atual.push(...pw)});if(atual.length)blocos.push(atual);
   blocos.forEach(b=>{const n=Math.ceil(b.length/MAX),tam=Math.ceil(b.length/n);for(let i=0;i<b.length;i+=tam)out.push(b.slice(i,i+tam).join(' '))})});return out}
-function agendaLegenda(texto,dur){const L=$('leg'),ps=trechos(texto),tot=ps.reduce((a,p)=>a+p.length+6,0)||1;let acc=0;
-  L.classList.remove('on');L.textContent='';
-  ps.forEach(p=>{const t=acc/tot*dur;acc+=p.length+6;agenda(()=>{L.textContent=p;L.classList.add('on')},t*1000)});
-  agenda(()=>L.classList.remove('on'),Math.max(0,dur-.15)*1000)}
+function agendaLegenda(texto,dur,info){const L=$('leg'),ps=trechos(texto),tot=ps.reduce((a,p)=>a+p.length+6,0)||1;let acc=0;
+  L.classList.remove('on');L.textContent='';const v0=info&&info.voz1?info.voz0:0,v1=info&&info.voz1?info.voz1:dur,pausas=(info&&info.ps)||[];
+  const ts=ps.map(p=>{const t=v0+acc/tot*(v1-v0);acc+=p.length+6;return t});
+  // cada troca de trecho cai na pausa real mais próxima (até 0,9 s de distância)
+  for(let k=1;k<ts.length;k++){let best=null;pausas.forEach(x=>{if(Math.abs(x-ts[k])<.9&&x>ts[k-1]+.4&&(best==null||Math.abs(x-ts[k])<Math.abs(best-ts[k])))best=x});if(best!=null)ts[k]=best}
+  ps.forEach((p,k)=>agenda(()=>{L.textContent=p;L.classList.add('on')},Math.max(0,ts[k]-.05)*1000));
+  agenda(()=>L.classList.remove('on'),Math.max(0,v1+.25)*1000)}
 
 // efeitos que dependem do momento em que o elemento entra
 function aoEntrar(e){
@@ -77,13 +95,14 @@ function aoEntrar(e){
 
 async function play(){if(tocando){st('A prévia já está tocando. Pause ou aperte Esc antes de começar de novo.');return}stop=false;const{g,sc}=parse($('ta').value);if(!sc.length)return nada();iniciaPausa();
   try{await document.fonts.ready;const E=plano(semente(),sc),N=sc.length,TT=380;st('Tocando...');cabeca(g,0,N);
-    for(let i=0;i<N&&!stop;i++){const s=sc[i],a=au[i],d=(a&&a.duration?a.duration:Math.max(3,(s.fala||'').split(/\s+/).length*.4))+.7;
+    for(let i=0;i<N&&!stop;i++){const s=sc[i],a=au[i],dur=a&&a.duration?a.duration:Math.max(3,(s.fala||'').split(/\s+/).length*.4),d=dur+.7;
       if(i>0){$('sc').classList.add('sai');await aguarda(TT)}
       aplica(E,i);conta(i,N);$('sc').innerHTML=html(s,i,E.v[i]);encaixa();$('sc').classList.remove('sai');
+      if(a){audioAtual=a;await tocaDeVerdade(a)}else audioAtual=null;   // relógio da cena parte daqui
       const b=$('pg').children[i].firstChild;b.offsetWidth;b.style.transition=`width ${d}s linear`;b.style.width='100%';barra={b,d,ini:agora()};
-      if(a){a.currentTime=0;if(!pausado)a.play();audioAtual=a}else audioAtual=null;
-      const dur=a&&a.duration?a.duration:d-.7,els=[...$('sc').querySelectorAll('.a')],T=tempos(els,s.fala,dur);
-      els.forEach((e,k)=>agenda(()=>{e.classList.add('on');if(e.dataset.h)e.style.height=e.dataset.h;if(e.dataset.w)e.style.width=e.dataset.w;if(e.dataset.n)contar(e);aoEntrar(e)},T[k]*1000));
-      if(s.legenda!=='-')agendaLegenda(s.legenda||s.fala,dur);
-      await aguarda(d*1000-(i<N-1?TT:0))}
+      const els=[...$('sc').querySelectorAll('.a')],T=tempos(els,s.fala,dur),off=a?Math.max(0,a.currentTime):0;
+      els.forEach((e,k)=>agenda(()=>{e.classList.add('on');if(e.dataset.h)e.style.height=e.dataset.h;if(e.dataset.w)e.style.width=e.dataset.w;if(e.dataset.n)contar(e);aoEntrar(e)},Math.max(0,T[k]-off)*1000));
+      if(s.legenda!=='-'){agendaLegenda(s.legenda||s.fala,dur,a&&a.info);fila.forEach(x=>{});}
+      if(a){while(!stop&&!a.ended&&(pausado||a.currentTime<dur-.05))await sleep(20);await aguarda(700-(i<N-1?TT:0))}
+      else await aguarda(d*1000-(i<N-1?TT:0))}
     if(!stop)st('Fim.')}finally{fimPausa();$('leg').classList.remove('on')}}
