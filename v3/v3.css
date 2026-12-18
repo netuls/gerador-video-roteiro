@@ -121,3 +121,35 @@
 #stage.v3[data-tema=roxo] #pg i{background:rgba(255,255,255,.22)}
 #stage.v3[data-tema=roxo] #pg i b{background:#FFB600}
 #stage.v3[data-tema=roxo] .rot{--rc:#FFB600!important;color:#FFB600}
+
+/* ===== acabamento limpo (18/12): menos enfeite, cara de vídeo editado ===== */
+#stage.v3:not([data-tema]),#stage.v3[data-tema=escuro]{background:radial-gradient(1500px 1000px at 105% -15%,rgba(165,67,250,.13),transparent 62%),#131117}
+#stage.v3 #pg{display:none}
+#stage.v3 .hd .av,#stage.v3 .hd .tg,#stage.v3 .hd .cnt{display:none}
+#stage.v3 .hd{top:52px;left:140px;right:140px}
+#stage.v3 .hd .nm{font-size:22px;font-weight:500;color:var(--tx3);letter-spacing:.01em}
+#stage.v3 .hd .lgm{opacity:.55;transform:scale(.85);transform-origin:right center}
+#stage.v3 #sc{padding:150px 140px 200px}
+/* título entra inteiro, sem acender palavra por palavra */
+#stage.v3 .w{opacity:1!important;transform:none!important;transition:none!important}
+#stage.v3 .wds{opacity:0;transform:translateY(22px);transition:opacity .6s var(--ez),transform .8s var(--ez)}
+#stage.v3 .wds.on{opacity:1;transform:none}
+/* rótulo discreto, sem bolinha */
+#stage.v3 .rot{font-size:21px;letter-spacing:.18em;font-weight:700;margin-bottom:22px;opacity:.9}
+#stage.v3 .rot::before{display:none}
+#stage.v3 .t3{font-size:78px;line-height:1.06;letter-spacing:-.015em}
+#stage.v3 .s3{font-size:36px;color:var(--tx3);font-weight:400}
+#stage.v3 .faixa-dor{display:none}
+/* cartões leves */
+#stage.v3 .card3{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);border-radius:22px;box-shadow:none}
+#stage.v3 .fl3 .pa.on{background:rgba(165,67,250,.12);border-color:rgba(183,126,232,.7);transform:translateY(-6px)}
+#stage.v3 .fl3 .pa.past{opacity:.38;background:rgba(255,255,255,.02);border-color:rgba(255,255,255,.06)}
+#stage.v3 .fl3 .pa:not(:last-child)::after{background:rgba(255,255,255,.12);height:2px}
+#stage.v3 .fl3 .pa i{width:56px;height:56px;font-size:28px}
+#stage.v3 .gr3 .cd b,#stage.v3 .co3 h3{font-size:20px;letter-spacing:.16em;font-weight:700}
+#stage.v3 .qt3::before{font-size:140px}
+/* legenda sem caixa, como em vídeo editado */
+#stage.v3 #leg{background:none;padding:0;bottom:78px;font-size:36px;font-weight:600;color:#fff;
+  text-shadow:0 2px 6px rgba(0,0,0,.9),0 0 22px rgba(0,0,0,.7);letter-spacing:.005em}
+#stage.v3 .hd .lgm{margin-left:auto}
+#stage.v3 .t3.grande,#stage.v3 .grande{font-size:120px;line-height:1.02}
