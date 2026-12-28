@@ -9,7 +9,7 @@ module.exports = async (req, res) => {
   const body = { text, format: 'mp3' };
   if (speed > 0 && speed !== 1) body.prosody = { speed };
   if (process.env.FISH_VOICE_ID) body.reference_id = process.env.FISH_VOICE_ID;
-  const r = await fetch('https://api.fish.audio/v1/tts', {
+  const pede = () => fetch('https://api.fish.audio/v1/tts', {
     method: 'POST',
     headers: {
       Authorization: 'Bearer ' + process.env.FISH_API_KEY,
@@ -18,7 +18,15 @@ module.exports = async (req, res) => {
     },
     body: JSON.stringify(body)
   });
-  if (!r.ok) return res.status(r.status).send(await r.text());
+  let r = await pede();
+  if (!r.ok) {
+    const erro = await r.text();
+    // o modelo gratuito passou a recusar prosody.speed (28/12/2026): repete sem ele, na velocidade normal
+    if (r.status !== 400 || !body.prosody || !/prosody/i.test(erro)) return res.status(r.status).send(erro);
+    delete body.prosody;
+    r = await pede();
+    if (!r.ok) return res.status(r.status).send(await r.text());
+  }
   res.setHeader('Content-Type', 'audio/mpeg');
   res.send(Buffer.from(await r.arrayBuffer()));
 };
